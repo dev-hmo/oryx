@@ -6,16 +6,23 @@ if (!MONGODB_URI) {
     throw new Error("Please define the MONGODB_URI environment variable inside .env.local");
 }
 
+type MongooseCache = {
+    conn: typeof mongoose | null;
+    promise: Promise<typeof mongoose> | null;
+};
+
 /**
  * Global is used here to maintain a cached connection across hot reloads
  * in development. This prevents connections from growing exponentially
  * during API Route usage.
  */
-let cached = (global as any).mongoose;
+const globalWithMongoose = globalThis as typeof globalThis & {
+    mongoose?: MongooseCache;
+};
 
-if (!cached) {
-    cached = (global as any).mongoose = { conn: null, promise: null };
-}
+const cached: MongooseCache =
+    globalWithMongoose.mongoose ?? { conn: null, promise: null };
+globalWithMongoose.mongoose = cached;
 
 async function dbConnect() {
     if (cached.conn) {

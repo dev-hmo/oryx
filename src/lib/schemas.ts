@@ -173,6 +173,43 @@ export const SettingsSchema = z.object({
 });
 export type SettingsInput = z.infer<typeof SettingsSchema>;
 
+// ── Public inquiry ────────────────────────────────────────────────────────────
+export const INQUIRY_STATUSES = ["new", "contacted", "closed"] as const;
+export type InquiryStatus = (typeof INQUIRY_STATUSES)[number];
+
+export const PREFERRED_CONTACTS = ["phone", "viber", "whatsapp", "email"] as const;
+export type PreferredContact = (typeof PREFERRED_CONTACTS)[number];
+
+export const InquirySchema = z.object({
+    name: z
+        .string()
+        .trim()
+        .min(2, "Please enter your name.")
+        .max(80, "Name is too long."),
+    phone: z
+        .string()
+        .trim()
+        .min(7, "Please enter a valid phone number.")
+        .max(30, "Phone number is too long.")
+        .regex(/^[0-9+\-()\s]+$/, "Please enter a valid phone number."),
+    email: z
+        .union([z.string().trim().email("Please enter a valid email address."), z.literal("")])
+        .optional(),
+    course: z.string().trim().max(120).optional(),
+    preferredContact: z.enum(PREFERRED_CONTACTS),
+    message: z.string().trim().max(1500, "Message is too long.").optional(),
+    locale: z.enum(["en", "my"]).optional(),
+    sourcePath: z.string().trim().max(200).optional(),
+    /** Honeypot — real visitors leave this empty; filled submissions are silently accepted without being saved. */
+    website: z.string().max(200).optional(),
+});
+export type InquiryInput = z.infer<typeof InquirySchema>;
+
+export const InquiryStatusSchema = z.object({
+    status: z.enum(INQUIRY_STATUSES),
+});
+
+
 // ── Admin User Management ─────────────────────────────────────────────────────
 export const CreateUserSchema = z.object({
     username: z

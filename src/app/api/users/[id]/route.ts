@@ -39,8 +39,8 @@ export async function PUT(
 
         await dbConnect();
 
-        const updates: any = { ...parsed.data };
-        if (updates.password) {
+        const updates: Record<string, unknown> = { ...parsed.data };
+        if (typeof updates.password === "string" && updates.password.length > 0) {
             const salt = await bcrypt.genSalt(12);
             updates.passwordHash = await bcrypt.hash(updates.password, salt);
             delete updates.password;
@@ -53,7 +53,7 @@ export async function PUT(
         }
 
         return NextResponse.json(updatedUser);
-    } catch (err) {
+    } catch {
         return NextResponse.json({ error: "Failed to update user" }, { status: 500 });
     }
 }
@@ -77,7 +77,7 @@ export async function DELETE(
         }
 
         return NextResponse.json({ success: true });
-    } catch (err) {
+    } catch {
         return NextResponse.json({ error: "Failed to delete user" }, { status: 500 });
     }
 }

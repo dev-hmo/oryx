@@ -3,6 +3,7 @@ import { testimonials as testimonialsData } from "@/lib/api";
 import { TestimonialSchema } from "@/lib/schemas";
 
 let testimonials = testimonialsData.map((t, i) => ({ ...t, id: t.id || `testimonial-${i + 1}` }));
+type Testimonial = (typeof testimonials)[number];
 
 export async function GET() {
     return NextResponse.json(testimonials);
@@ -17,11 +18,11 @@ export async function POST(request: Request) {
             return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid input" }, { status: 422 });
         }
 
-        const newTestimonial = { ...parsed.data };
-        testimonials = [...testimonials, newTestimonial as any];
+        const newTestimonial = { ...parsed.data } as Testimonial;
+        testimonials = [...testimonials, newTestimonial];
 
         return NextResponse.json(newTestimonial, { status: 201 });
-    } catch (error) {
+    } catch {
         return NextResponse.json({ error: "Failed to create testimonial" }, { status: 500 });
     }
 }

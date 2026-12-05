@@ -2,182 +2,311 @@
 
 @custom-variant dark (&:is(.dark, .dark *));
 
+/* ─────────────────────────────────────────────────────────────────────────────
+   ORYX brand design tokens
+   Navy + gold, ivory + charcoal. Used by the public website.
+   ───────────────────────────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --brand-950: #0b1a3b;
-  --brand-900: #0f2454;
-  --brand-800: #162f6a;
-  --brand-700: #1e3d7f;
-  --brand-600: #2b4c8a;
-  --brand-500: #3b6fb5;
-  --brand-400: #5a8fd4;
-  --brand-300: #7aaae6;
-  --brand-200: #a8cbf0;
-  --brand-100: #d4e6f8;
-  --brand-50: #eef4fc;
+  --background: #faf7f0;
+  --foreground: #22282f;
+
+  --navy-950: #06172b;
+  --navy-900: #0a2540;
+  --navy-800: #0f3155;
+  --navy-700: #163f6b;
+  --navy-600: #1d4e82;
+  --navy-500: #2a6399;
+  --navy-200: #c7d7e5;
+  --navy-100: #dce7f1;
+  --navy-50: #eff4f8;
+
+  --gold-700: #85662f;
+  --gold-600: #9c7a3c;
+  --gold-500: #b8934f;
+  --gold-400: #c9a55f;
+  --gold-300: #dbbe86;
+  --gold-200: #ebd7b0;
+  --gold-100: #f6ebd6;
+  --gold-50: #fbf6ec;
+
+  --ivory: #faf7f0;
+  --ivory-dark: #f3ede2;
+  --charcoal: #22282f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-brand-950: var(--brand-950);
-  --color-brand-900: var(--brand-900);
-  --color-brand-800: var(--brand-800);
-  --color-brand-700: var(--brand-700);
-  --color-brand-600: var(--brand-600);
-  --color-brand-500: var(--brand-500);
-  --color-brand-400: var(--brand-400);
-  --color-brand-300: var(--brand-300);
-  --color-brand-200: var(--brand-200);
-  --color-brand-100: var(--brand-100);
-  --color-brand-50: var(--brand-50);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-navy-950: var(--navy-950);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-navy-600: var(--navy-600);
+  --color-navy-500: var(--navy-500);
+  --color-navy-200: var(--navy-200);
+  --color-navy-100: var(--navy-100);
+  --color-navy-50: var(--navy-50);
 
-  --animate-spotlight: spotlight 2s ease .75s 1 forwards;
-  --animate-scroll: scroll var(--animation-duration, 40s) var(--animation-direction, forwards) linear infinite;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-float-delay: float 6s ease-in-out 2s infinite;
-  --animate-pulse-glow: pulse-glow 3s ease-in-out infinite;
-  --animate-gradient-x: gradient-x 15s ease infinite;
-  --animate-shimmer: shimmer 2s linear infinite;
-  --animate-counter: counter 2s ease-out forwards;
+  --color-gold-700: var(--gold-700);
+  --color-gold-600: var(--gold-600);
+  --color-gold-500: var(--gold-500);
+  --color-gold-400: var(--gold-400);
+  --color-gold-300: var(--gold-300);
+  --color-gold-200: var(--gold-200);
+  --color-gold-100: var(--gold-100);
+  --color-gold-50: var(--gold-50);
 
-  @keyframes spotlight {
-    0% {
-      opacity: 0;
-      transform: translate(-72%, -62%) scale(0.5);
-    }
+  --color-ivory: var(--ivory);
+  --color-ivory-dark: var(--ivory-dark);
+  --color-charcoal: var(--charcoal);
 
-    100% {
-      opacity: 1;
-      transform: translate(-50%, -40%) scale(1);
-    }
-  }
+  --color-brand-950: var(--navy-950);
+  --color-brand-900: var(--navy-900);
+  --color-brand-800: var(--navy-800);
+  --color-brand-700: var(--navy-700);
+  --color-brand-600: var(--navy-600);
+  --color-brand-500: var(--navy-500);
+  --color-brand-400: var(--navy-500);
+  --color-brand-300: var(--navy-200);
+  --color-brand-200: var(--navy-200);
+  --color-brand-100: var(--navy-100);
+  --color-brand-50: var(--navy-50);
 
-  @keyframes scroll {
-    to {
-      transform: translate(calc(-50% - 0.5rem));
-    }
-  }
-
-  @keyframes float {
-
-    0%,
-    100% {
-      transform: translateY(0px);
-    }
-
-    50% {
-      transform: translateY(-20px);
-    }
-  }
-
-  @keyframes pulse-glow {
-
-    0%,
-    100% {
-      box-shadow: 0 0 20px rgba(43, 76, 138, 0.3);
-    }
-
-    50% {
-      box-shadow: 0 0 40px rgba(59, 111, 181, 0.6);
-    }
-  }
-
-  @keyframes gradient-x {
-
-    0%,
-    100% {
-      background-position: 0% 50%;
-    }
-
-    50% {
-      background-position: 100% 50%;
-    }
-  }
-
-  @keyframes shimmer {
-    0% {
-      background-position: -200% 0;
-    }
-
-    100% {
-      background-position: 200% 0;
-    }
-  }
+  --font-sans: var(--font-manrope), var(--font-myanmar), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-display: var(--font-playfair), var(--font-myanmar), Georgia, serif;
+  --font-myanmar: var(--font-myanmar), sans-serif;
 }
 
+/* Admin panel keeps its optional dark theme. Public pages are light-only. */
 html.dark {
   --background: #050a18;
   --foreground: #ededed;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+html {
   scroll-behavior: smooth;
 }
 
-/* Glass card utilities */
-.glass-card {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
 }
 
-.glass-card-light {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(200, 215, 240, 0.4);
+::selection {
+  background: var(--gold-200);
+  color: var(--navy-900);
 }
 
-/* Gradient text */
-.text-gradient {
-  background: linear-gradient(135deg, #ffffff 0%, #7aaae6 50%, #3b6fb5 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 3px;
 }
 
-.text-gradient-brand {
-  background: linear-gradient(135deg, #1e3d7f 0%, #3b6fb5 50%, #5a8fd4 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Myanmar text needs a little extra line-height to feel comfortable. */
+:lang(my) body,
+[data-locale="my"] {
+  line-height: 1.9;
 }
 
-/* Mesh gradient background */
-.mesh-gradient {
-  background:
-    radial-gradient(at 27% 37%, rgba(30, 61, 127, 0.4) 0px, transparent 50%),
-    radial-gradient(at 97% 21%, rgba(59, 111, 181, 0.3) 0px, transparent 50%),
-    radial-gradient(at 52% 99%, rgba(43, 76, 138, 0.3) 0px, transparent 50%),
-    radial-gradient(at 10% 29%, rgba(90, 143, 212, 0.2) 0px, transparent 50%),
-    radial-gradient(at 97% 96%, rgba(30, 61, 127, 0.2) 0px, transparent 50%),
-    radial-gradient(at 33% 50%, rgba(59, 111, 181, 0.15) 0px, transparent 50%),
-    radial-gradient(at 79% 53%, rgba(43, 76, 138, 0.2) 0px, transparent 50%);
-  background-color: #050a18;
+/* ── Public layout utilities ─────────────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-display);
 }
 
-/* Section divider */
-.section-divider {
-  background: linear-gradient(90deg, transparent, rgba(59, 111, 181, 0.3), transparent);
+.container-site {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-site {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-site {
+    padding-inline: 2.5rem;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+}
+
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 1.75rem;
   height: 1px;
+  background: var(--gold-500);
 }
 
-/* Admin Panel Theme Utilities */
+.gold-rule {
+  height: 2px;
+  width: 3.5rem;
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-200));
+}
+
+.card-lux {
+  background: #ffffff;
+  border: 1px solid rgba(10, 37, 64, 0.08);
+  box-shadow: 0 1px 2px rgba(10, 37, 64, 0.04),
+    0 18px 40px -30px rgba(10, 37, 64, 0.35);
+}
+
+.card-lux-hover {
+  transition: transform 300ms ease, box-shadow 300ms ease,
+    border-color 300ms ease;
+}
+
+.card-lux-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(184, 147, 79, 0.45);
+  box-shadow: 0 24px 48px -28px rgba(10, 37, 64, 0.4);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 0.25rem;
+  transition: background-color 200ms ease, color 200ms ease,
+    border-color 200ms ease, transform 200ms ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-gold {
+  background: var(--gold-500);
+  color: var(--navy-950);
+}
+
+.btn-gold:hover {
+  background: var(--gold-400);
+}
+
+.btn-navy {
+  background: var(--navy-900);
+  color: #ffffff;
+}
+
+.btn-navy:hover {
+  background: var(--navy-800);
+}
+
+.btn-outline {
+  border: 1px solid rgba(10, 37, 64, 0.25);
+  color: var(--navy-900);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  border-color: var(--navy-900);
+  background: rgba(10, 37, 64, 0.04);
+}
+
+.btn-outline-light {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  background: transparent;
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.input-lux {
+  width: 100%;
+  border-radius: 0.25rem;
+  border: 1px solid rgba(10, 37, 64, 0.18);
+  background: #ffffff;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.9rem;
+  color: var(--charcoal);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.input-lux::placeholder {
+  color: rgba(34, 40, 47, 0.4);
+}
+
+.input-lux:focus {
+  outline: none;
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 3px rgba(184, 147, 79, 0.15);
+}
+
+.input-lux[aria-invalid="true"] {
+  border-color: #b42318;
+}
+
+.label-lux {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--navy-800);
+}
+
+/* Subtle paper texture for large ivory surfaces */
+.bg-paper {
+  background-color: var(--ivory);
+  background-image: radial-gradient(
+      rgba(10, 37, 64, 0.035) 0.5px,
+      transparent 0.5px
+    );
+  background-size: 6px 6px;
+}
+
+/* Decorative navy panel with a faint grid */
+.bg-navy-grid {
+  background-color: var(--navy-950);
+  background-image: linear-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.prose-oryx p {
+  margin-bottom: 1rem;
+  line-height: 1.8;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Admin panel theme utilities (unchanged behaviour)
+   ───────────────────────────────────────────────────────────────────────────── */
 .admin-card {
   background-color: #ffffff;
   border: 1px solid rgba(229, 231, 235, 0.8);
   border-radius: 1rem;
   padding: 1.5rem;
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05),
+    0 4px 6px -2px rgba(0, 0, 0, 0.02);
   transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 

@@ -2,7 +2,9 @@ import { NextResponse } from "next/server";
 import { blogData } from "@/lib/api";
 import { BlogSchema } from "@/lib/schemas";
 
-let blogs = [...blogData];
+type Blog = (typeof blogData)[number];
+
+let blogs: Blog[] = [...blogData];
 
 export async function GET(
     request: Request,
@@ -34,9 +36,9 @@ export async function PUT(
             return NextResponse.json({ error: "Blog post not found" }, { status: 404 });
         }
 
-        blogs[index] = { ...blogs[index], ...parsed.data } as any;
+        blogs[index] = { ...blogs[index], ...parsed.data } as Blog;
         return NextResponse.json(blogs[index]);
-    } catch (error) {
+    } catch {
         return NextResponse.json({ error: "Failed to update blog post" }, { status: 500 });
     }
 }

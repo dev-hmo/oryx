@@ -16,7 +16,10 @@ export async function PUT(req: Request) {
         console.log("Saving settings:", validated);
 
         return NextResponse.json({ success: true, data: validated });
-    } catch (error: any) {
-        return NextResponse.json({ error: error.message || "Invalid request" }, { status: 400 });
+    } catch (error: unknown) {
+        return NextResponse.json(
+            { error: error instanceof Error ? error.message : "Invalid request" },
+            { status: 400 }
+        );
     }
 }

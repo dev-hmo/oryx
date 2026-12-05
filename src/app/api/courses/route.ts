@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { coursesData } from "@/lib/api";
 import { CourseSchema } from "@/lib/schemas";
-import { signJwt } from "@/lib/auth"; // For middleware verification if needed
 
 // In-memory data for now (since no DB is connected)
-let courses = [...coursesData];
+type Course = (typeof coursesData)[number];
+
+let courses: Course[] = [...coursesData];
 
 export async function GET() {
     return NextResponse.json(courses);
@@ -19,11 +20,11 @@ export async function POST(request: Request) {
             return NextResponse.json({ error: parsed.error.issues[0]?.message ?? "Invalid input" }, { status: 422 });
         }
 
-        const newCourse = { ...parsed.data };
-        courses = [...courses, newCourse as any];
+        const newCourse = { ...parsed.data } as Course;
+        courses = [...courses, newCourse];
 
         return NextResponse.json(newCourse, { status: 201 });
-    } catch (error) {
+    } catch {
         return NextResponse.json({ error: "Failed to create course" }, { status: 500 });
     }
 }

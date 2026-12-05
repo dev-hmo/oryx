@@ -1,8 +1,11 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { AdminUser, CreateUserInput, UpdateUserInput } from "@/lib/schemas";
 
+/** API rows include Mongo's `_id` and omit the password hash. */
+export type UserRecord = Omit<AdminUser, "passwordHash"> & { _id?: string };
+
 export function useUsers() {
-    return useQuery<AdminUser[]>({
+    return useQuery<UserRecord[]>({
         queryKey: ["users"],
         queryFn: async () => {
             const res = await fetch("/api/users");

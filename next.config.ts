@@ -10,7 +10,7 @@ const ContentSecurityPolicy = `
   font-src 'self' https://fonts.gstatic.com;
   img-src 'self' data: blob: https://images.unsplash.com;
   connect-src 'self'${isDev ? " ws: wss:" : ""};
-  frame-src 'none';
+  frame-src 'self' https://www.google.com https://maps.google.com;
   object-src 'none';
   form-action 'self';
   base-uri 'self';

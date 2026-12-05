@@ -6,11 +6,29 @@ import { useActivityStore } from "@/store/activity-store";
 import { useThemeStore } from "@/store/theme-store";
 import { getRoleBadgeColor, getRoleLabel } from "@/lib/auth";
 import { CreateUserSchema, ROLES, type Role, type CreateUserInput, type UpdateUserInput } from "@/lib/schemas";
-import { useUsers, useCreateUser, useUpdateUser, useDeleteUser } from "@/hooks/use-users";
+import { useUsers, useCreateUser, useUpdateUser, useDeleteUser, type UserRecord } from "@/hooks/use-users";
 import {
     Users, Plus, Pencil, Trash2, X, Save, ShieldCheck, ShieldAlert, ShieldOff,
     ToggleLeft, ToggleRight, AlertCircle, Loader2, UserX, Crown, RotateCcw
 } from "lucide-react";
+
+// A user row and a role row can both be edited through the same modal state.
+type EditableTarget = {
+    _id?: string;
+    id?: string;
+    username?: string;
+    displayName?: string;
+    role?: Role;
+    isActive?: boolean;
+    name?: string;
+    label?: string;
+    permissions?: string[];
+    description?: string;
+};
+
+function errorMessage(err: unknown, fallback: string) {
+    return err instanceof Error && err.message ? err.message : fallback;
+}
 
 // ── Shared UI Components ──────────────────────────────────────────────────────
 
@@ -169,8 +187,8 @@ export default function UsersPage() {
     const deleteUser = useDeleteUser();
 
     // UI State
-    const [modal, setModal] = useState<"add" | "edit" | "delete" | null>(null);
-    const [editTarget, setEditTarget] = useState<any | null>(null);
+    const [modal, setModal] = useState<"add" | "edit" | "delete" | "edit_role" | null>(null);
+    const [editTarget, setEditTarget] = useState<EditableTarget | null>(null);
     const [deleteTarget, setDeleteTarget] = useState<string | null>(null);
     const [toast, setToast] = useState("");
 
@@ -187,39 +205,41 @@ export default function UsersPage() {
             logActivity({ action: "CREATE", entity: "user", entityId: "new", entityTitle: data.username });
             showToast(`User "${data.username}" created.`);
             setModal(null);
-        } catch (err: any) {
-            showToast(err.message || "Failed to create user");
+        } catch (err: unknown) {
+            showToast(errorMessage(err, "Failed to create user"));
         }
     };
 
     const handleUpdate = async (data: Partial<UpdateUserInput>) => {
         if (!editTarget) return;
+        const id = editTarget._id ?? editTarget.id;
+        if (!id) return;
         try {
-            await updateUser.mutateAsync({ id: editTarget._id || editTarget.id, data });
-            logActivity({ action: "UPDATE", entity: "user", entityId: editTarget._id || editTarget.id, entityTitle: editTarget.username });
+            await updateUser.mutateAsync({ id, data });
+            logActivity({ action: "UPDATE", entity: "user", entityId: id, entityTitle: editTarget.username });
             showToast(`User "${editTarget.username}" updated.`);
             setModal(null);
             setEditTarget(null);
-        } catch (err: any) {
-            showToast(err.message || "Failed to update user");
+        } catch (err: unknown) {
+            showToast(errorMessage(err, "Failed to update user"));
         }
     };
 
     const handleDelete = async (id: string) => {
-        const user = users?.find((u: any) => (u._id || u.id) === id);
+        const user = users?.find((u) => (u._id ?? u.id) === id);
         try {
             await deleteUser.mutateAsync(id);
             logActivity({ action: "DELETE", entity: "user", entityId: id, entityTitle: user?.username });
             showToast(`User deleted.`);
             setDeleteTarget(null);
             setModal(null);
-        } catch (err: any) {
-            showToast(err.message || "Failed to delete user");
+        } catch (err: unknown) {
+            showToast(errorMessage(err, "Failed to delete user"));
         }
     };
 
-    const handleToggleActive = async (user: any) => {
-        const id = user._id || user.id;
+    const handleToggleActive = async (user: UserRecord) => {
+        const id = user._id ?? user.id;
         try {
             await updateUser.mutateAsync({ id, data: { isActive: !user.isActive } });
             logActivity({
@@ -228,8 +248,8 @@ export default function UsersPage() {
                 details: user.isActive ? "Deactivated" : "Activated",
             });
             showToast(`User ${user.isActive ? "deactivated" : "activated"}.`);
-        } catch (err: any) {
-            showToast(err.message || "Action failed");
+        } catch (err: unknown) {
+            showToast(errorMessage(err, "Action failed"));
         }
     };
 
@@ -259,8 +279,8 @@ export default function UsersPage() {
         );
     }
 
-    const roleOrder = { super_admin: 0, editor: 1, viewer: 2 };
-    const sorted = [...(users || [])].sort((a: any, b: any) => roleOrder[a.role as Role] - roleOrder[b.role as Role]);
+    const roleOrder: Record<Role, number> = { super_admin: 0, editor: 1, viewer: 2 };
+    const sorted = [...(users || [])].sort((a, b) => roleOrder[a.role] - roleOrder[b.role]);
 
     return (
         <div className="space-y-6">
@@ -315,8 +335,8 @@ export default function UsersPage() {
                         </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-100 dark:divide-white/[0.04] transition-colors">
-                        {sorted.map((user: any) => {
-                            const id = user._id || user.id;
+                        {sorted.map((user) => {
+                            const id = user._id ?? user.id;
                             const isMe = id === currentUser?.id;
                             return (
                                 <tr key={id} className={`hover:bg-gray-50 dark:hover:bg-white/[0.02] transition-colors ${!user.isActive ? "opacity-50" : ""}`}>
@@ -471,7 +491,7 @@ export default function UsersPage() {
                                 </span>
                                 {canManage && (
                                     <button
-                                        onClick={() => { setEditTarget(r); setModal("edit_role" as any); }}
+                                        onClick={() => { setEditTarget(r); setModal("edit_role"); }}
                                         className={`p-1.5 rounded-lg transition-colors opacity-0 group-hover:opacity-100 ${theme === 'dark' ? 'text-white/20 hover:text-blue-400 hover:bg-blue-400/10' : 'text-gray-400 hover:text-blue-600 hover:bg-gray-100'}`}
                                     >
                                         <Pencil className="w-3.5 h-3.5" />
@@ -495,7 +515,7 @@ export default function UsersPage() {
 
             {/* Edit Role Modal */}
             <Modal
-                open={modal === ("edit_role" as any) && !!editTarget}
+                open={modal === "edit_role" && !!editTarget}
                 onClose={() => { setModal(null); setEditTarget(null); }}
                 title={`Manage Permissions: ${editTarget?.label || editTarget?.name}`}
             >
@@ -509,12 +529,13 @@ export default function UsersPage() {
                                         <input
                                             type="checkbox"
                                             className="w-4 h-4 rounded border-white/20 bg-transparent text-blue-600 focus:ring-offset-0 focus:ring-0"
-                                            checked={editTarget.permissions.includes(p)}
+                                            checked={(editTarget.permissions ?? []).includes(p)}
                                             onChange={(e) => {
                                                 const checked = e.target.checked;
+                                                const currentPermissions = editTarget.permissions ?? [];
                                                 const newPerms = checked
-                                                    ? [...editTarget.permissions, p]
-                                                    : editTarget.permissions.filter((x: string) => x !== p);
+                                                    ? [...currentPermissions, p]
+                                                    : currentPermissions.filter((x) => x !== p);
                                                 setEditTarget({ ...editTarget, permissions: newPerms });
                                             }}
                                         />
@@ -538,8 +559,8 @@ export default function UsersPage() {
                                         showToast(`Permissions for ${editTarget.label || editTarget.name} updated.`);
                                         setModal(null);
                                         setEditTarget(null);
-                                    } catch (err: any) {
-                                        showToast(err.message);
+                                    } catch (err: unknown) {
+                                        showToast(errorMessage(err, "Failed to update role"));
                                     }
                                 }}
                                 className="admin-btn-primary flex-1 flex items-center justify-center gap-2"

@@ -19,6 +19,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
+        // Hydration guard for the persisted theme.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setMounted(true);
         const saved = localStorage.getItem("oryx-theme") as Theme | null;
         if (saved) {

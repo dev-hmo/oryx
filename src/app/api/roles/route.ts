@@ -33,22 +33,20 @@ export async function GET() {
                 // Bulk insert with ordered: false to continue on duplicates, 
                 // though find-then-insert is usually enough, race conditions happen.
                 await Role.insertMany(defaults, { ordered: false });
-            } catch (bulkErr: any) {
+            } catch (bulkErr: unknown) {
                 // If it's just duplicate keys (code 11000), we can ignore it as someone else seeded.
-                if (bulkErr.code !== 11000) throw bulkErr;
+                if ((bulkErr as { code?: number }).code !== 11000) throw bulkErr;
             }
 
             roles = await Role.find({});
         }
 
         return NextResponse.json(roles);
-    } catch (err: any) {
+    } catch (err: unknown) {
         console.error("Failed to fetch roles:", err);
         return NextResponse.json({
             error: "Failed to fetch roles",
-            message: err.message,
-            name: err.name,
-            stack: err.stack
+            message: err instanceof Error ? err.message : String(err),
         }, { status: 500 });
     }
 }
@@ -75,7 +73,7 @@ export async function POST(request: Request) {
         );
 
         return NextResponse.json(updatedRole);
-    } catch (err) {
+    } catch {
         return NextResponse.json({ error: "Failed to update role" }, { status: 500 });
     }
 }

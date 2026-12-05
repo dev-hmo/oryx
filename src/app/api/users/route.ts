@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { verifyJwt } from "@/lib/auth";
 import dbConnect from "@/lib/db";
 import User from "@/lib/models/User";
-import { CreateUserSchema, UpdateUserSchema } from "@/lib/schemas";
+import { CreateUserSchema } from "@/lib/schemas";
 import bcrypt from "bcryptjs";
 
 // Helper to check for Super Admin role
@@ -27,7 +27,7 @@ export async function GET(request: Request) {
         await dbConnect();
         const users = await User.find({}).select("-passwordHash").sort({ createdAt: -1 });
         return NextResponse.json(users);
-    } catch (err) {
+    } catch {
         return NextResponse.json({ error: "Failed to fetch users" }, { status: 500 });
     }
 }
@@ -68,8 +68,8 @@ export async function POST(request: Request) {
             isActive: true,
         });
 
-        const userResponse = newUser.toObject();
-        delete (userResponse as any).passwordHash;
+        const userResponse = newUser.toObject() as unknown as Record<string, unknown>;
+        delete userResponse.passwordHash;
 
         return NextResponse.json(userResponse, { status: 201 });
     } catch (err) {

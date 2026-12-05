@@ -28,7 +28,7 @@ export async function POST(request: Request) {
         const uploadDir = path.join(process.cwd(), "public", "uploads");
         try {
             await mkdir(uploadDir, { recursive: true });
-        } catch (err) {
+        } catch {
             // Directory might already exist
         }
 
@@ -45,8 +45,14 @@ export async function POST(request: Request) {
 
         return NextResponse.json({ url });
 
-    } catch (err: any) {
+    } catch (err: unknown) {
         console.error("Upload error:", err);
-        return NextResponse.json({ error: "Failed to upload file", details: err.message }, { status: 500 });
+        return NextResponse.json(
+            {
+                error: "Failed to upload file",
+                details: err instanceof Error ? err.message : String(err),
+            },
+            { status: 500 }
+        );
     }
 }

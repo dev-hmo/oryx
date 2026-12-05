@@ -2,7 +2,9 @@ import { NextResponse } from "next/server";
 import { instructorsData } from "@/lib/api";
 import { InstructorSchema } from "@/lib/schemas";
 
-let instructors = [...instructorsData];
+type Instructor = (typeof instructorsData)[number];
+
+let instructors: Instructor[] = [...instructorsData];
 
 export async function GET(
     request: Request,
@@ -34,9 +36,9 @@ export async function PUT(
             return NextResponse.json({ error: "Instructor not found" }, { status: 404 });
         }
 
-        instructors[index] = { ...instructors[index], ...parsed.data } as any;
+        instructors[index] = { ...instructors[index], ...parsed.data } as Instructor;
         return NextResponse.json(instructors[index]);
-    } catch (error) {
+    } catch {
         return NextResponse.json({ error: "Failed to update instructor" }, { status: 500 });
     }
 }

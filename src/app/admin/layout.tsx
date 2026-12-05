@@ -10,11 +10,12 @@ import { getRoleBadgeColor, getRoleLabel } from "@/lib/auth";
 import {
     LayoutDashboard, BookOpen, Users, Newspaper, MessageSquareQuote,
     Settings, LogOut, Menu, X, ChevronRight, Sparkles, History, ShieldCheck,
-    Sun, Moon,
+    Sun, Moon, Inbox,
 } from "lucide-react";
 
 const navItems = [
     { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
+    { href: "/admin/inquiries", label: "Inquiries", icon: Inbox },
     { href: "/admin/courses", label: "Courses", icon: BookOpen },
     { href: "/admin/instructors", label: "Instructors", icon: Users },
     { href: "/admin/blogs", label: "Blog Posts", icon: Newspaper },
@@ -34,10 +35,12 @@ function SidebarNav({ onClose }: { onClose?: () => void }) {
     const logActivity = useActivityStore((s) => s.logActivity);
     const setActivityUser = useActivityStore((s) => s.setCurrentUser);
     const setCurrentUser = useRbacStore((s) => s.setCurrentUser);
-    const { theme, toggleTheme } = useThemeStore();
+    const { theme } = useThemeStore();
     const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
+        // Hydration guard: theme/mounted state is only known in the browser.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setMounted(true);
     }, []);
 
@@ -166,6 +169,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     const fetchRoles = useRbacStore((s) => s.fetchRoles);
 
     useEffect(() => {
+        // Close the mobile drawer whenever navigation completes.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setSidebarOpen(false);
         fetchRoles();
     }, [pathname, fetchRoles]);

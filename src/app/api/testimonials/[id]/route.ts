@@ -3,6 +3,7 @@ import { testimonials as testimonialsData } from "@/lib/api";
 import { TestimonialSchema } from "@/lib/schemas";
 
 let testimonials = testimonialsData.map((t, i) => ({ ...t, id: t.id || `testimonial-${i + 1}` }));
+type Testimonial = (typeof testimonials)[number];
 
 export async function GET(
     request: Request,
@@ -34,9 +35,9 @@ export async function PUT(
             return NextResponse.json({ error: "Testimonial not found" }, { status: 404 });
         }
 
-        testimonials[index] = { ...testimonials[index], ...parsed.data } as any;
+        testimonials[index] = { ...testimonials[index], ...parsed.data } as Testimonial;
         return NextResponse.json(testimonials[index]);
-    } catch (error) {
+    } catch {
         return NextResponse.json({ error: "Failed to update testimonial" }, { status: 500 });
     }
 }

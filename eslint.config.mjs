@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // One-off Node seed scripts are run directly, not bundled by Next.js.
+    "seed-*.js",
+    "seed-*.mjs",
   ]),
 ]);
 

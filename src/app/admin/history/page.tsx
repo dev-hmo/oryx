@@ -4,12 +4,12 @@ import React, { useState, useMemo } from "react";
 import { useActivityStore } from "@/store/activity-store";
 import {
     ACTION_TYPES, ENTITY_TYPES, ROLES,
-    type ActivityFilter, type ActionType, type EntityType, type Role
+    type ActivityFilter, type ActionType, type EntityType
 } from "@/lib/schemas";
 import { getRoleBadgeColor, getRoleLabel } from "@/lib/auth";
 import {
-    History, Search, Filter, X, Download, Trash2, ChevronDown,
-    CheckCircle, XCircle, RefreshCw, Shield
+    History, Search, Filter, X, Download, Trash2,
+    CheckCircle, XCircle
 } from "lucide-react";
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
@@ -94,7 +94,12 @@ export default function HistoryPage() {
 
     const clearFilters = () => { setFilter({}); setPage(1); };
 
-    const filtered = useMemo(() => getFilteredLogs(filter), [filter, logs]);
+    const filtered = useMemo(
+        () => getFilteredLogs(filter),
+        // Recompute when the stored log list changes; the selector reads the latest logs.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [filter, getFilteredLogs, logs]
+    );
     const totalPages = Math.ceil(filtered.length / PER_PAGE);
     const paginated = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
     const activeFilterCount = Object.values(filter).filter(Boolean).length;

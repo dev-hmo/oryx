@@ -3,7 +3,9 @@ import { coursesData } from "@/lib/api";
 import { CourseSchema } from "@/lib/schemas";
 
 // This is shared in-memory for the session (demo purposes)
-let courses = [...coursesData];
+type Course = (typeof coursesData)[number];
+
+let courses: Course[] = [...coursesData];
 
 export async function GET(
     request: Request,
@@ -35,9 +37,9 @@ export async function PUT(
             return NextResponse.json({ error: "Course not found" }, { status: 404 });
         }
 
-        courses[index] = { ...courses[index], ...parsed.data } as any;
+        courses[index] = { ...courses[index], ...parsed.data } as Course;
         return NextResponse.json(courses[index]);
-    } catch (error) {
+    } catch {
         return NextResponse.json({ error: "Failed to update course" }, { status: 500 });
     }
 }
