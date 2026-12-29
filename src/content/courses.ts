@@ -35,6 +35,48 @@ export type Course = {
   featured?: boolean;
 };
 
+const upcomingCourse = (
+  slug: string,
+  title: LocalizedText,
+  category: CourseCategory,
+): Course => ({
+  slug,
+  title,
+  subtitle: {
+    en: "Upcoming ORYX training class",
+    my: "ORYX အသစ်ဖွင့်မည့် သင်တန်း",
+  },
+  category,
+  summary: {
+    en: "This upcoming class will be announced with confirmed details by ORYX.",
+    my: "ဤသင်တန်း၏ အတည်ပြုထားသော အသေးစိတ်အချက်အလက်များကို ORYX မှ မကြာမီ ကြေညာပါမည်။",
+  },
+  description: {
+    en: "Course duration, schedule, fee and intake information will be confirmed before registration opens.",
+    my: "စာရင်းသွင်းခြင်း မဖွင့်မီ သင်တန်းကာလ၊ အချိန်ဇယား၊ သင်တန်းကြေးနှင့် သင်တန်းအပ်လက်ခံမည့်အချက်အလက်များကို အတည်ပြုပေးပါမည်။",
+  },
+  duration: { en: "To be confirmed", my: "အတည်ပြုရန်ကျန်ရှိ" },
+  schedule: { en: "To be confirmed", my: "အတည်ပြုရန်ကျန်ရှိ" },
+  time: { en: "To be confirmed", my: "အတည်ပြုရန်ကျန်ရှိ" },
+  startDate: { en: "To be confirmed", my: "အတည်ပြုရန်ကျန်ရှိ" },
+  batch: { en: "Upcoming class", my: "အသစ်ဖွင့်မည့်သင်တန်း" },
+  fee: { en: "To be confirmed", my: "အတည်ပြုရန်ကျန်ရှိ" },
+  feeAmount: 0,
+  objectives: [],
+  curriculum: [],
+  requirements: [],
+  trainingMethod: [],
+});
+
+const upcomingCourses: Course[] = [
+  upcomingCourse("front-office-operation", { en: "Front Office Operation", my: "ဧည့်ကြိုဌာန လုပ်ငန်း" }, "hospitality"),
+  upcomingCourse("hospitality-english-language", { en: "Hospitality English Language Class", my: "ဟိုတယ်ဝန်ဆောင်မှု အင်္ဂလိပ်ဘာသာ သင်တန်း" }, "hospitality"),
+  upcomingCourse("hospitality-thailand-language", { en: "Hospitality Thailand Language Class", my: "ဟိုတယ်ဝန်ဆောင်မှု ထိုင်းဘာသာ သင်တန်း" }, "hospitality"),
+  upcomingCourse("hospitality-german-language", { en: "Hospitality German Language Class", my: "ဟိုတယ်ဝန်ဆောင်မှု ဂျာမန်ဘာသာ သင်တန်း" }, "hospitality"),
+  upcomingCourse("supervision-training", { en: "Supervision Training Class", my: "ကြီးကြပ်ရေး သင်တန်း" }, "operations"),
+  upcomingCourse("management-training", { en: "Management Training Class", my: "စီမံခန့်ခွဲမှု သင်တန်း" }, "operations"),
+];
+
 export const courses: Course[] = [
   {
     slug: "food-and-beverage-service",
@@ -201,6 +243,171 @@ export const courses: Course[] = [
       },
     ],
     featured: true,
+  },
+  {
+    slug: "housekeeping-operation",
+    title: {
+      en: "Housekeeping Operation",
+      my: "အခန်းထိန်းသိမ်းမှု လုပ်ငန်း",
+    },
+    subtitle: {
+      en: "International standard room management",
+      my: "နိုင်ငံတကာ စံနှုန်း အခန်းစီမံခန့်ခွဲမှု",
+    },
+    category: "operations",
+    summary: {
+      en: "Learn hotel and cruise ship housekeeping standards, room cleaning sequences, chemical handling and professional guest service.",
+      my: "ဟိုတယ်နှင့် ခရုဇ်သင်္ဘော အခန်းထိန်းသိမ်းမှု စံနှုန်းများ၊ အခန်းသန့်ရှင်းရေး အစီအစဉ်များ၊ ဓာတုပစ္စည်း ကိုင်တွယ်မှုနှင့် ပရော်ဖက်ရှင်နယ် ဧည့်သည်ဝန်ဆောင်မှုကို သင်ယူပါ။",
+    },
+    description: {
+      en: "This program covers the work of a professional room attendant in a hotel or cruise ship. Students learn room types, cleaning sequences, bed making, bathroom standards, chemical safety and the communication expected when working in guest areas.",
+      my: "ဤသင်တန်းသည် ဟိုတယ် သို့မဟုတ် ခရုဇ်သင်္ဘောရှိ ပရော်ဖက်ရှင်နယ် အခန်းဝန်ဆောင်မှုဝန်ထမ်း၏ လုပ်ငန်းများကို ဖုံးလွှမ်းထားပါသည်။ အခန်းအမျိုးအစားများ၊ သန့်ရှင်းရေး အစီအစဉ်များ၊ အိပ်ရာပြင်ဆင်မှု၊ ရေချိုးခန်း စံနှုန်းများ၊ ဓာတုပစ္စည်း ဘေးကင်းရေးနှင့် ဧည့်သည်နေရာများတွင် လုပ်ကိုင်ရာတွင် လိုအပ်သော ဆက်သွယ်မှုတို့ကို သင်ယူပါသည်။",
+    },
+    duration: { en: "6 weeks", my: "၆ ပတ်" },
+    schedule: {
+      en: "Saturday, Sunday",
+      my: "စနေ, တနင်္ဂနွေ",
+    },
+    time: {
+      en: "9:00 AM – 12:00 PM",
+      my: "နံနက် ၉:၀၀ – နေ့လယ် ၁၂:၀၀",
+    },
+    startDate: { en: "Announced on News & Events", my: "သတင်းနှင့် ဖြစ်ရပ်များတွင် ကြေညာမည်" },
+    batch: { en: "Next batch", my: "လာမည့်အသုတ်" },
+    fee: { en: "300,000 MMK", my: "၃၀၀,၀၀၀ ကျပ်" },
+    feeAmount: 300000,
+    objectives: [
+      {
+        en: "Understand housekeeping roles, standards and room types.",
+        my: "အခန်းထိန်းသိမ်းမှု ရာထူးများ၊ စံနှုန်းများနှင့် အခန်းအမျိုးအစားများကို နားလည်ရန်။",
+      },
+      {
+        en: "Clean and prepare a guest room in the correct sequence.",
+        my: "ဧည့်သည်အခန်းကို မှန်ကန်သော အစီအစဉ်အတိုင်း သန့်ရှင်းပြင်ဆင်နိုင်ရန်။",
+      },
+      {
+        en: "Make beds and present bathrooms to hotel standards.",
+        my: "ဟိုတယ်စံနှုန်းအတိုင်း အိပ်ရာပြင်ဆင်ပြီး ရေချိုးခန်းများကို တင်ပြနိုင်ရန်။",
+      },
+      {
+        en: "Use cleaning chemicals and equipment safely.",
+        my: "သန့်ရှင်းရေး ဓာတုပစ္စည်းများနှင့် ကိရိယာများကို ဘေးကင်းစွာ အသုံးပြုနိုင်ရန်။",
+      },
+      {
+        en: "Communicate professionally with guests and colleagues.",
+        my: "ဧည့်သည်များနှင့် လုပ်ဖော်ကိုင်ဖက်များနှင့် ပရော်ဖက်ရှင်နယ်စွာ ဆက်သွယ်နိုင်ရန်။",
+      },
+    ],
+    curriculum: [
+      {
+        title: {
+          en: "Module 1 · Department & standards",
+          my: "Module 1 · ဌာနနှင့် စံနှုန်းများ",
+        },
+        topics: [
+          {
+            en: "Housekeeping roles and responsibilities",
+            my: "အခန်းထိန်းသိမ်းမှု ရာထူးများနှင့် တာဝန်များ",
+          },
+          {
+            en: "Hotel standards and SOP awareness",
+            my: "ဟိုတယ်စံနှုန်းများနှင့် SOP အသိပညာ",
+          },
+          {
+            en: "Guest room types and layout",
+            my: "ဧည့်သည်အခန်း အမျိုးအစားများနှင့် ဖွဲ့စည်းမှု",
+          },
+        ],
+      },
+      {
+        title: {
+          en: "Module 2 · Room cleaning sequence",
+          my: "Module 2 · အခန်းသန့်ရှင်းရေး အစီအစဉ်",
+        },
+        topics: [
+          {
+            en: "Entering a room and safety checks",
+            my: "အခန်းထဲ ဝင်ရောက်မှုနှင့် ဘေးကင်းရေး စစ်ဆေးမှုများ",
+          },
+          {
+            en: "Bed making and linen standards",
+            my: "အိပ်ရာပြင်ဆင်မှုနှင့် အထည်စံနှုန်းများ",
+          },
+          {
+            en: "Bathroom cleaning and presentation",
+            my: "ရေချိုးခန်း သန့်ရှင်းရေးနှင့် တင်ပြမှု",
+          },
+        ],
+      },
+      {
+        title: {
+          en: "Module 3 · Chemicals & equipment",
+          my: "Module 3 · ဓာတုပစ္စည်းနှင့် ကိရိယာများ",
+        },
+        topics: [
+          {
+            en: "Cleaning chemicals and safe dilution",
+            my: "သန့်ရှင်းရေး ဓာတုပစ္စည်းများနှင့် ဘေးကင်းစွာ ရောစပ်မှု",
+          },
+          {
+            en: "Equipment use and maintenance",
+            my: "ကိရိယာ အသုံးပြုမှုနှင့် ထိန်းသိမ်းမှု",
+          },
+          {
+            en: "Hygiene, safety and waste handling",
+            my: "သန့်ရှင်းရေး၊ ဘေးကင်းရေးနှင့် အမှိုက် ကိုင်တွယ်မှု",
+          },
+        ],
+      },
+      {
+        title: {
+          en: "Module 4 · Guest service",
+          my: "Module 4 · ဧည့်သည်ဝန်ဆောင်မှု",
+        },
+        topics: [
+          {
+            en: "Guest privacy and professional conduct",
+            my: "ဧည့်သည် ကိုယ်ရေးကိုယ်တာနှင့် ပရော်ဖက်ရှင်နယ် အပြုအမူ",
+          },
+          {
+            en: "Requests, complaints and reporting",
+            my: "တောင်းဆိုမှု၊ တိုင်ကြားချက်နှင့် အစီရင်ခံမှု",
+          },
+          {
+            en: "Teamwork and shift handover",
+            my: "အဖွဲ့လိုက်လုပ်ဆောင်မှုနှင့် အလှည့်ကျ တာဝန်လွှဲပြောင်းမှု",
+          },
+        ],
+      },
+    ],
+    requirements: [
+      {
+        en: "Interest in hotel or cruise ship housekeeping work.",
+        my: "ဟိုတယ် သို့မဟုတ် ခရုဇ်သင်္ဘော အခန်းထိန်းသိမ်းမှုလုပ်ငန်းကို စိတ်ဝင်စားမှု ရှိရန်။",
+      },
+      {
+        en: "Willingness to follow hygiene, safety and guest privacy rules.",
+        my: "သန့်ရှင်းရေး၊ ဘေးကင်းရေးနှင့် ဧည့်သည်ကိုယ်ရေးကိုယ်တာ စည်းမျဉ်းများကို လိုက်နာရန် ဆန္ဒရှိရန်။",
+      },
+      {
+        en: "Regular attendance for practical sessions.",
+        my: "လက်တွေ့သင်ခန်းစာများကို ပုံမှန် တက်ရောက်နိုင်ရန်။",
+      },
+    ],
+    trainingMethod: [
+      {
+        en: "Demonstration of room cleaning sequences.",
+        my: "အခန်းသန့်ရှင်းရေး အစီအစဉ်များကို သရုပ်ပြခြင်း။",
+      },
+      {
+        en: "Practical room setup and inspection exercises.",
+        my: "လက်တွေ့ အခန်းပြင်ဆင်မှုနှင့် စစ်ဆေးမှု လေ့ကျင့်ခန်းများ။",
+      },
+      {
+        en: "Feedback against hotel room standards.",
+        my: "ဟိုတယ်အခန်း စံနှုန်းများနှင့် နှိုင်းယှဉ် အကြံပြုချက်။",
+      },
+    ],
   },
   {
     slug: "chef-food-production",
@@ -386,12 +593,12 @@ export const courses: Course[] = [
     },
     duration: { en: "1 month", my: "၁ လ" },
     schedule: {
-      en: "Tuesday, Wednesday, Thursday",
-      my: "အင်္ဂါ၊ ဗုဒ္ဓဟူး၊ ကြာသပတေး",
+      en: "Stay Tuned",
+      my: "မကြာမီလာမည်",
     },
     time: {
-      en: "1:00 PM – 4:00 PM",
-      my: "နေ့လယ် ၁:၀၀ – ညနေ ၄:၀၀",
+      en: "Stay Tuned",
+      my: "မကြာမီလာမည်",
     },
     startDate: { en: "Announced on News & Events", my: "သတင်းနှင့် ဖြစ်ရပ်များတွင် ကြေညာမည်" },
     batch: { en: "Next batch", my: "လာမည့်အသုတ်" },
@@ -561,8 +768,8 @@ export const courses: Course[] = [
     },
     startDate: { en: "Announced on News & Events", my: "သတင်းနှင့် ဖြစ်ရပ်များတွင် ကြေညာမည်" },
     batch: { en: "Next batch", my: "လာမည့်အသုတ်" },
-    fee: { en: "300,000 MMK", my: "၃၀၀,၀၀၀ ကျပ်" },
-    feeAmount: 300000,
+    fee: { en: "800,000 MMK", my: "၈၀၀,၀၀၀ ကျပ်" },
+    feeAmount: 800000,
     objectives: [
       {
         en: "Understand the roles and standards of core hotel departments.",
@@ -858,171 +1065,7 @@ export const courses: Course[] = [
       },
     ],
   },
-  {
-    slug: "housekeeping-operation",
-    title: {
-      en: "Housekeeping Operation",
-      my: "အခန်းထိန်းသိမ်းမှု လုပ်ငန်း",
-    },
-    subtitle: {
-      en: "International standard room management",
-      my: "နိုင်ငံတကာ စံနှုန်း အခန်းစီမံခန့်ခွဲမှု",
-    },
-    category: "operations",
-    summary: {
-      en: "Learn hotel and cruise ship housekeeping standards, room cleaning sequences, chemical handling and professional guest service.",
-      my: "ဟိုတယ်နှင့် ခရုဇ်သင်္ဘော အခန်းထိန်းသိမ်းမှု စံနှုန်းများ၊ အခန်းသန့်ရှင်းရေး အစီအစဉ်များ၊ ဓာတုပစ္စည်း ကိုင်တွယ်မှုနှင့် ပရော်ဖက်ရှင်နယ် ဧည့်သည်ဝန်ဆောင်မှုကို သင်ယူပါ။",
-    },
-    description: {
-      en: "This program covers the work of a professional room attendant in a hotel or cruise ship. Students learn room types, cleaning sequences, bed making, bathroom standards, chemical safety and the communication expected when working in guest areas.",
-      my: "ဤသင်တန်းသည် ဟိုတယ် သို့မဟုတ် ခရုဇ်သင်္ဘောရှိ ပရော်ဖက်ရှင်နယ် အခန်းဝန်ဆောင်မှုဝန်ထမ်း၏ လုပ်ငန်းများကို ဖုံးလွှမ်းထားပါသည်။ အခန်းအမျိုးအစားများ၊ သန့်ရှင်းရေး အစီအစဉ်များ၊ အိပ်ရာပြင်ဆင်မှု၊ ရေချိုးခန်း စံနှုန်းများ၊ ဓာတုပစ္စည်း ဘေးကင်းရေးနှင့် ဧည့်သည်နေရာများတွင် လုပ်ကိုင်ရာတွင် လိုအပ်သော ဆက်သွယ်မှုတို့ကို သင်ယူပါသည်။",
-    },
-    duration: { en: "6 weeks", my: "၆ ပတ်" },
-    schedule: {
-      en: "Monday to Friday",
-      my: "တနင်္လာမှ သောကြာ",
-    },
-    time: {
-      en: "9:00 AM – 12:00 PM",
-      my: "နံနက် ၉:၀၀ – နေ့လယ် ၁၂:၀၀",
-    },
-    startDate: { en: "Announced on News & Events", my: "သတင်းနှင့် ဖြစ်ရပ်များတွင် ကြေညာမည်" },
-    batch: { en: "Next batch", my: "လာမည့်အသုတ်" },
-    fee: { en: "300,000 MMK", my: "၃၀၀,၀၀၀ ကျပ်" },
-    feeAmount: 300000,
-    objectives: [
-      {
-        en: "Understand housekeeping roles, standards and room types.",
-        my: "အခန်းထိန်းသိမ်းမှု ရာထူးများ၊ စံနှုန်းများနှင့် အခန်းအမျိုးအစားများကို နားလည်ရန်။",
-      },
-      {
-        en: "Clean and prepare a guest room in the correct sequence.",
-        my: "ဧည့်သည်အခန်းကို မှန်ကန်သော အစီအစဉ်အတိုင်း သန့်ရှင်းပြင်ဆင်နိုင်ရန်။",
-      },
-      {
-        en: "Make beds and present bathrooms to hotel standards.",
-        my: "ဟိုတယ်စံနှုန်းအတိုင်း အိပ်ရာပြင်ဆင်ပြီး ရေချိုးခန်းများကို တင်ပြနိုင်ရန်။",
-      },
-      {
-        en: "Use cleaning chemicals and equipment safely.",
-        my: "သန့်ရှင်းရေး ဓာတုပစ္စည်းများနှင့် ကိရိယာများကို ဘေးကင်းစွာ အသုံးပြုနိုင်ရန်။",
-      },
-      {
-        en: "Communicate professionally with guests and colleagues.",
-        my: "ဧည့်သည်များနှင့် လုပ်ဖော်ကိုင်ဖက်များနှင့် ပရော်ဖက်ရှင်နယ်စွာ ဆက်သွယ်နိုင်ရန်။",
-      },
-    ],
-    curriculum: [
-      {
-        title: {
-          en: "Module 1 · Department & standards",
-          my: "Module 1 · ဌာနနှင့် စံနှုန်းများ",
-        },
-        topics: [
-          {
-            en: "Housekeeping roles and responsibilities",
-            my: "အခန်းထိန်းသိမ်းမှု ရာထူးများနှင့် တာဝန်များ",
-          },
-          {
-            en: "Hotel standards and SOP awareness",
-            my: "ဟိုတယ်စံနှုန်းများနှင့် SOP အသိပညာ",
-          },
-          {
-            en: "Guest room types and layout",
-            my: "ဧည့်သည်အခန်း အမျိုးအစားများနှင့် ဖွဲ့စည်းမှု",
-          },
-        ],
-      },
-      {
-        title: {
-          en: "Module 2 · Room cleaning sequence",
-          my: "Module 2 · အခန်းသန့်ရှင်းရေး အစီအစဉ်",
-        },
-        topics: [
-          {
-            en: "Entering a room and safety checks",
-            my: "အခန်းထဲ ဝင်ရောက်မှုနှင့် ဘေးကင်းရေး စစ်ဆေးမှုများ",
-          },
-          {
-            en: "Bed making and linen standards",
-            my: "အိပ်ရာပြင်ဆင်မှုနှင့် အထည်စံနှုန်းများ",
-          },
-          {
-            en: "Bathroom cleaning and presentation",
-            my: "ရေချိုးခန်း သန့်ရှင်းရေးနှင့် တင်ပြမှု",
-          },
-        ],
-      },
-      {
-        title: {
-          en: "Module 3 · Chemicals & equipment",
-          my: "Module 3 · ဓာတုပစ္စည်းနှင့် ကိရိယာများ",
-        },
-        topics: [
-          {
-            en: "Cleaning chemicals and safe dilution",
-            my: "သန့်ရှင်းရေး ဓာတုပစ္စည်းများနှင့် ဘေးကင်းစွာ ရောစပ်မှု",
-          },
-          {
-            en: "Equipment use and maintenance",
-            my: "ကိရိယာ အသုံးပြုမှုနှင့် ထိန်းသိမ်းမှု",
-          },
-          {
-            en: "Hygiene, safety and waste handling",
-            my: "သန့်ရှင်းရေး၊ ဘေးကင်းရေးနှင့် အမှိုက် ကိုင်တွယ်မှု",
-          },
-        ],
-      },
-      {
-        title: {
-          en: "Module 4 · Guest service",
-          my: "Module 4 · ဧည့်သည်ဝန်ဆောင်မှု",
-        },
-        topics: [
-          {
-            en: "Guest privacy and professional conduct",
-            my: "ဧည့်သည် ကိုယ်ရေးကိုယ်တာနှင့် ပရော်ဖက်ရှင်နယ် အပြုအမူ",
-          },
-          {
-            en: "Requests, complaints and reporting",
-            my: "တောင်းဆိုမှု၊ တိုင်ကြားချက်နှင့် အစီရင်ခံမှု",
-          },
-          {
-            en: "Teamwork and shift handover",
-            my: "အဖွဲ့လိုက်လုပ်ဆောင်မှုနှင့် အလှည့်ကျ တာဝန်လွှဲပြောင်းမှု",
-          },
-        ],
-      },
-    ],
-    requirements: [
-      {
-        en: "Interest in hotel or cruise ship housekeeping work.",
-        my: "ဟိုတယ် သို့မဟုတ် ခရုဇ်သင်္ဘော အခန်းထိန်းသိမ်းမှုလုပ်ငန်းကို စိတ်ဝင်စားမှု ရှိရန်။",
-      },
-      {
-        en: "Willingness to follow hygiene, safety and guest privacy rules.",
-        my: "သန့်ရှင်းရေး၊ ဘေးကင်းရေးနှင့် ဧည့်သည်ကိုယ်ရေးကိုယ်တာ စည်းမျဉ်းများကို လိုက်နာရန် ဆန္ဒရှိရန်။",
-      },
-      {
-        en: "Regular attendance for practical sessions.",
-        my: "လက်တွေ့သင်ခန်းစာများကို ပုံမှန် တက်ရောက်နိုင်ရန်။",
-      },
-    ],
-    trainingMethod: [
-      {
-        en: "Demonstration of room cleaning sequences.",
-        my: "အခန်းသန့်ရှင်းရေး အစီအစဉ်များကို သရုပ်ပြခြင်း။",
-      },
-      {
-        en: "Practical room setup and inspection exercises.",
-        my: "လက်တွေ့ အခန်းပြင်ဆင်မှုနှင့် စစ်ဆေးမှု လေ့ကျင့်ခန်းများ။",
-      },
-      {
-        en: "Feedback against hotel room standards.",
-        my: "ဟိုတယ်အခန်း စံနှုန်းများနှင့် နှိုင်းယှဉ် အကြံပြုချက်။",
-      },
-    ],
-  },
+  ...upcomingCourses,
 ];
 
 export const courseCategories: {

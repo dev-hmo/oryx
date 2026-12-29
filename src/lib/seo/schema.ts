@@ -210,15 +210,19 @@ export function courseSchema(course: Course, locale: Locale) {
         },
       },
     ],
-    offers: {
-      "@type": "Offer",
-      category: "Tuition",
-      price: course.feeAmount,
-      priceCurrency: "MMK",
-      availability: "https://schema.org/InStock",
-      url: absoluteUrl(locale, `/admission?course=${course.slug}`),
-      seller: { "@id": ORGANIZATION_ID },
-    },
+    ...(course.feeAmount > 0
+      ? {
+          offers: {
+            "@type": "Offer",
+            category: "Tuition",
+            price: course.feeAmount,
+            priceCurrency: "MMK",
+            availability: "https://schema.org/InStock",
+            url: absoluteUrl(locale, `/admission?course=${course.slug}`),
+            seller: { "@id": ORGANIZATION_ID },
+          },
+        }
+      : {}),
   };
 }
 

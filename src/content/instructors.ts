@@ -31,8 +31,8 @@ export const instructors: Instructor[] = [
     slug: "sir-kyaw-zaw-yu",
     name: "Sir Kyaw Zaw Yu",
     role: {
-      en: "Head Of English Trainer",
-      my: "Head of English Trainer",
+      en: "Head Of English Instructor",
+      my: "Head of English Instructor",
     },
     credentials: [
       "Diploma in Business English (ION, LJK)",
@@ -43,11 +43,31 @@ export const instructors: Instructor[] = [
     profileStatus: "confirmed",
   },
   {
+    slug: "aung-myo-htoo",
+    name: "Sir Aung Myo Htoo",
+    role: {
+      en: "Housekeeping Trainer & Founder",
+      my: "Housekeeping Trainer & Founder"
+    },
+    credentials: [
+      "Certified Hospitality Training - NSSA Assessor",
+      "In Company Trainer CVT",
+      "HCTA Assessor",
+      "Luxembourg ICT",
+      "UMFCCI Human resources Diploma",
+      "AHLEI Hotel management",
+      "MACQUARIE Human resources",
+      "ASEAN National Trainer – NT- 0827 –HK-30 License"
+    ],
+    photo: "/instructors/aungmyohtoo.png",
+    profileStatus: "confirmed",
+  },
+  {
     slug: "tr-su-yin-aye",
     name: "Tr. Su Yin Aye",
     role: {
-      en: "Housekeeping Trainer",
-      my: "Housekeeping Trainer",
+      en: "Housekeeping Trainer & Co-Founder",
+      my: "Housekeeping Trainer & Co-Founder",
     },
     credentials: [
       "CVT Training School In Company Trainer Course",
@@ -64,26 +84,6 @@ export const instructors: Instructor[] = [
       "Albergo Hospitality & Vocational Training Center – Housekeeping Trainer"
     ],
     photo: "/instructors/suyinaye.png",
-    profileStatus: "confirmed",
-  },
-  {
-    slug: "aung-myo-htoo",
-    name: "Sir Aung Myo Htoo",
-    role: {
-      en: "Housekeeping Trainer",
-      my: "Housekeeping Trainer"
-    },
-    credentials: [
-      "Certified Hospitality Training - NSSA Assessor",
-      "In Company Trainer CVT",
-      "HCTA Assessor",
-      "Luxembourg ICT",
-      "UMFCCI Human resources Diploma",
-      "AHLEI Hotel management",
-      "MACQUARIE Human resources",
-      "ASEAN National Trainer – NT- 0827 –HK-30 License"
-    ],
-    photo: "/instructors/aungmyohtoo.png",
     profileStatus: "confirmed",
   },
   {
@@ -116,7 +116,35 @@ export const instructors: Instructor[] = [
       my: "Food & Beverage Service Trainer"
     },
     credentials: [],
-    photo: "/instructors/sirthawzin.png",
+    photo: "/instructors/manprofileplaceholder.jpg",
+    profileStatus: "confirmed",
+  },
+  {
+    slug: "nay-toe",
+    name: "Sir Nay Toe",
+    role: {
+      en: "Thailand Language Instructor",
+      my: "Thailand Language Instructor"
+    },
+    credentials: [],
+    photo: "/instructors/manprofileplaceholder.jpg",
+    profileStatus: "confirmed",
+  },
+  {
+    slug: "moh-moh-zaw-htun",
+    name: "Tr. Moh Moh Zaw Htun",
+    role: {
+      en: "German Language Instructor",
+      my: "German Language Instructor"
+    },
+    credentials: [
+      "BA (German) – Yangon University of Foreign Languages (2004)",
+      "Licensed Tour Guide (English & German)",
+      "Deutsch Lehren Lernen (DLL-Einheiten) – Goethe-Institut",
+      "DLL Unit 6 (Curriculare Vorgaben und Unterrichtsplanung) – Goethe-Institut Hanoi",
+      "Teaching Knowledge Test (TKT) – Cambridge University"
+    ],
+    photo: "/instructors/womenprofileplaceholder.jpg",
     profileStatus: "confirmed",
   },
 ];

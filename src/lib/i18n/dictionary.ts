@@ -83,7 +83,7 @@ export const translations = {
     "home.hero.fact2Label": "Instruction",
     "home.hero.fact2Value": "English & Myanmar",
     "home.hero.fact3Label": "Programs",
-    "home.hero.fact3Value": "6 career-focused courses",
+    "home.hero.fact3Value": "12 career-focused courses",
     "home.hero.imageAlt":
       "ORYX students practising hospitality service in a training room",
     "home.hero.carouselLabel": "ORYX training centre photos",
@@ -359,6 +359,12 @@ export const translations = {
     "stories.empty.title": "Verified stories coming soon",
     "stories.empty.body":
       "There are no published student stories yet. If you are an ORYX student or graduate and would like to share your experience, please contact us.",
+    "stories.videoTitle": "ORYX student success stories",
+    "stories.videoBody": "Watch real student and graduate success stories from the official ORYX TikTok channel.",
+    "stories.videoListTitle": "From our official TikTok",
+    "stories.studentVideo": "Student success story",
+    "stories.openTikTok": "Open TikTok video",
+    "stories.followTikTok": "Follow ORYX on TikTok",
     "stories.cta.title": "Have a story to share?",
     "stories.cta.body":
       "Tell us about your course, your work and what you would like future students to know.",
@@ -607,7 +613,7 @@ export const translations = {
     "home.hero.fact2Label": "သင်ကြားမှု",
     "home.hero.fact2Value": "အင်္ဂလိပ် + မြန်မာ",
     "home.hero.fact3Label": "သင်တန်းများ",
-    "home.hero.fact3Value": "အသက်မွေးဝမ်းကျောင်း သင်တန်း ၆ ခု",
+    "home.hero.fact3Value": "အသက်မွေးဝမ်းကျောင်း သင်တန်း ၁၂ ခု",
     "home.hero.imageAlt": "သင်တန်းခန်းတွင် ဟိုတယ်ဝန်ဆောင်မှုကို လက်တွေ့လေ့ကျင့်နေသော ORYX ကျောင်းသားများ",
     "home.hero.carouselLabel": "ORYX သင်တန်းကျောင်း ဓာတ်ပုံများ",
     "home.hero.prevSlide": "ယခင်ဓာတ်ပုံ",
@@ -882,6 +888,12 @@ export const translations = {
     "stories.empty.title": "အတည်ပြုပြီး အတွေ့အကြုံများ မကြာမီ",
     "stories.empty.body":
       "ထုတ်ပြန်ထားသော ကျောင်းသား အတွေ့အကြုံ မရှိသေးပါ။ သင် ORYX ကျောင်းသား သို့မဟုတ် ဘွဲ့ရတစ်ဦးဖြစ်ပြီး သင့်အတွေ့အကြုံကို မျှဝေလိုပါက ကျွန်ုပ်တို့ကို ဆက်သွယ်ပါ။",
+    "stories.videoTitle": "ORYX ကျောင်းသားများ၏ အောင်မြင်မှုအတွေ့အကြုံများ",
+    "stories.videoBody": "ORYX ၏ official TikTok channel မှ ကျောင်းသားနှင့် သင်တန်းဆင်းသူများ၏ အောင်မြင်မှုအတွေ့အကြုံများကို ကြည့်ရှုနိုင်ပါသည်။",
+    "stories.videoListTitle": "Official TikTok မှ အတွေ့အကြုံများ",
+    "stories.studentVideo": "ကျောင်းသား အောင်မြင်မှုအတွေ့အကြုံ",
+    "stories.openTikTok": "TikTok video ဖွင့်ရန်",
+    "stories.followTikTok": "ORYX TikTok ကို Follow လုပ်ရန်",
     "stories.cta.title": "မျှဝေလိုသော အတွေ့အကြုံ ရှိပါသလား?",
     "stories.cta.body":
       "သင့်သင်တန်း၊ သင့်အလုပ်နှင့် အနာဂတ် ကျောင်းသားများ သိသင့်သည့်အရာများကို ကျွန်ုပ်တို့ကို ပြောပြပါ။",

@@ -122,28 +122,21 @@ export function HomeView() {
 
   const heroSlides = [
     {
-      src: sitePhotos.hero.src,
-      alt: t("home.hero.imageAlt"),
+      src: "/images/hero-practical.png",
+      alt: "ORYX students practising practical hospitality training",
       title: t("home.hero.slide1Title"),
       label: t("common.photoPlaceholder"),
     },
     {
-      src: sitePhotos.coursesHero.src,
-      alt: pick(sitePhotos.coursesHero.alt),
+      src: "/images/hero-hands-on.png",
+      alt: "ORYX students practising hands-on service skills",
       title: t("home.hero.slide2Title"),
       label: t("common.photoPlaceholder"),
     },
     {
-      src: sitePhotos.campusMain.src,
-      alt: pick(sitePhotos.campusMain.alt),
-      title: t("home.hero.slide3Title"),
-      label: t("common.photoPlaceholder"),
-    },
-    {
-      src: sitePhotos.instructorsHero.src,
-      alt: pick(sitePhotos.instructorsHero.alt),
+      src: "/images/hero-trainer.png",
+      alt: "ORYX trainer with students during practical training",
       title: t("home.hero.slide4Title"),
-      label: t("common.photoPlaceholder"),
     },
   ];
 

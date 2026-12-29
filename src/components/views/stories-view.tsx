@@ -2,6 +2,7 @@
 
 import { Quote, ShieldCheck } from "lucide-react";
 import { useI18n } from "@/lib/i18n/provider";
+import { localSuccessStoryVideos } from "@/content/success-stories";
 import { CtaBand, Notice, PageHero, Section } from "@/components/site/ui";
 
 export function StoriesView() {
@@ -42,19 +43,40 @@ export function StoriesView() {
               <Quote className="h-6 w-6 text-gold-600" aria-hidden="true" />
             </span>
             <h2 className="relative mt-5 font-display text-2xl font-semibold text-navy-950 sm:text-3xl">
-              {t("stories.empty.title")}
+              {t("stories.videoTitle")}
             </h2>
             <p className="relative mx-auto mt-3 max-w-md text-sm leading-relaxed text-charcoal/70">
-              {t("stories.empty.body")}
-            </p>
-            <p className="relative mt-6 inline-flex rounded-full bg-card px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-charcoal/45">
-              {t("news.status.draft")}
+              {t("stories.videoBody")}
             </p>
           </div>
         </div>
 
         <div className="mt-8">
           <Notice title={t("common.verifiedNote")}>{t("home.stories.note")}</Notice>
+        </div>
+
+        <div className="mt-12">
+          <div className="mb-6 flex items-end justify-between gap-4">
+            <h2 className="font-display text-2xl font-semibold text-navy-950 sm:text-3xl">{t("stories.videoListTitle")}</h2>
+            <span className="text-xs font-semibold text-charcoal/50">{localSuccessStoryVideos.length} videos</span>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {localSuccessStoryVideos.map((file, index) => (
+              <article key={file} className="overflow-hidden rounded-[1.5rem] border border-navy-900/10 bg-card shadow-warm">
+                <video
+                  src={`/stories/${file}`}
+                  title={`${t("stories.videoTitle")} ${index + 1}`}
+                  controls
+                  preload="metadata"
+                  playsInline
+                  className="aspect-[9/16] w-full bg-navy-50 object-cover"
+                />
+                <div className="flex items-center justify-between gap-3 p-4">
+                  <span className="text-xs font-semibold text-charcoal/65">{t("stories.studentVideo")} {index + 1}</span>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </Section>
 
