@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import {
   ArrowRight,
   BadgeCheck,
@@ -12,8 +11,10 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { useI18n } from "@/lib/i18n/provider";
-import { illustrativeImages } from "@/content/site";
+import { sitePhotos } from "@/content/media";
 import { instructors } from "@/content/instructors";
+import { LocaleLink } from "@/components/site/locale-link";
+import { Photo } from "@/components/site/photo";
 import { CtaBand, Notice, PageHero, Section, SectionHeading } from "@/components/site/ui";
 
 export function InstructorsView() {
@@ -32,55 +33,61 @@ export function InstructorsView() {
         eyebrow={t("instructors.hero.eyebrow")}
         title={t("instructors.hero.title")}
         subtitle={t("instructors.hero.subtitle")}
+        breadcrumbs={[
+          { name: t("nav.home"), href: "/" },
+          { name: t("nav.instructors") },
+        ]}
       />
 
       <Section>
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-navy-100">
-            <Image
-              src={illustrativeImages.classroom}
-              alt={t("instructors.hero.title")}
-              fill
-              sizes="(min-width: 1024px) 38vw, 100vw"
-              className="object-cover"
+        <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+          <div className="relative mx-auto w-full max-w-sm">
+            <div
+              aria-hidden="true"
+              className="arch-frame absolute -left-3 -top-3 hidden h-full w-full border border-gold-400/50 sm:block"
             />
+            <div className="arch-frame relative aspect-[4/5] overflow-hidden bg-navy-950 shadow-warm">
+              <Photo
+                src={sitePhotos.instructorsHero.src}
+                alt={pick(sitePhotos.instructorsHero.alt)}
+                label={t("common.photoPlaceholder")}
+                sizes="(min-width: 1024px) 34vw, 100vw"
+              />
+            </div>
           </div>
           <div>
-            <div className="flex items-center gap-2 text-gold-700">
-              <BadgeCheck className="h-5 w-5" aria-hidden="true" />
-              <span className="text-xs font-bold uppercase tracking-[0.14em]">
+            <div className="inline-flex items-center gap-2 rounded-full bg-gold-100 px-3.5 py-1.5 text-gold-800">
+              <BadgeCheck className="h-4 w-4" aria-hidden="true" />
+              <span className="text-[11px] font-bold uppercase tracking-[0.14em]">
                 {t("common.verifiedNote")}
               </span>
             </div>
-            <h2 className="mt-3 font-display text-2xl text-navy-900 sm:text-3xl">
+            <h2 className="mt-5 font-display text-2xl font-semibold text-navy-950 sm:text-3xl lg:text-4xl">
               {t("instructors.notice.title")}
             </h2>
-            <p className="mt-4 leading-relaxed text-charcoal/70">
+            <p className="mt-4 max-w-xl leading-relaxed text-charcoal/70">
               {t("instructors.notice.body")}
             </p>
-            <Link
-              href="/contact"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-navy-900 transition-colors hover:text-gold-700"
-            >
+            <LocaleLink href="/contact" className="btn btn-navy mt-7">
               {t("instructors.cta.button")}
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
+            </LocaleLink>
           </div>
         </div>
       </Section>
 
-      <Section className="border-y border-navy-900/5 bg-ivory-dark/60">
+      <Section className="border-y border-navy-900/10 bg-ivory-dark/60">
         <SectionHeading
           eyebrow={t("instructors.profiles.eyebrow")}
           title={t("instructors.profiles.title")}
           subtitle={t("instructors.profiles.subtitle")}
         />
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {instructors.map((instructor) => (
             <article
               key={instructor.slug}
-              className="flex flex-col overflow-hidden rounded-sm border border-navy-900/10 bg-white"
+              className="flex flex-col overflow-hidden rounded-[1.75rem] border border-navy-900/10 bg-card shadow-warm"
             >
               <div className="relative aspect-[4/5] overflow-hidden bg-navy-100">
                 <Image
@@ -91,7 +98,7 @@ export function InstructorsView() {
                   className="object-cover object-top"
                 />
                 {instructor.profileStatus === "pending" ? (
-                  <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-sm bg-navy-950/85 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-gold-200">
+                  <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-navy-950/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.08em] text-gold-200 backdrop-blur">
                     <Clock3 className="h-3 w-3" aria-hidden="true" />
                     {t("instructors.profile.pendingBadge")}
                   </span>
@@ -99,10 +106,10 @@ export function InstructorsView() {
               </div>
 
               <div className="flex flex-1 flex-col p-5">
-                <h3 className="font-display text-xl leading-snug text-navy-900">
+                <h3 className="font-display text-xl font-semibold leading-snug text-navy-950">
                   {instructor.name}
                 </h3>
-                <p className="mt-1 text-[11px] font-bold uppercase tracking-[0.12em] text-gold-700">
+                <p className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-gold-700">
                   {instructor.role
                     ? pick(instructor.role)
                     : t("instructors.profile.pendingRole")}
@@ -146,11 +153,20 @@ export function InstructorsView() {
           title={t("instructors.areas.title")}
           subtitle={t("instructors.areas.subtitle")}
         />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2">
-          {areas.map((area) => (
-            <article key={area.title} className="card-lux rounded-sm p-6">
-              <area.icon className="h-6 w-6 text-gold-600" aria-hidden="true" />
-              <h3 className="mt-4 font-display text-xl leading-snug text-navy-900">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2">
+          {areas.map((area, index) => (
+            <article
+              key={area.title}
+              className={`rounded-[1.75rem] border p-6 sm:p-7 ${
+                index % 2 === 1
+                  ? "border-navy-900/10 bg-card"
+                  : "border-gold-300/60 bg-gold-50/70"
+              }`}
+            >
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-navy-950 text-gold-300">
+                <area.icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <h3 className="mt-5 font-display text-xl font-semibold leading-snug text-navy-950">
                 {area.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-charcoal/70">

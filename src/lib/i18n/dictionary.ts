@@ -59,11 +59,17 @@ export const translations = {
     "common.chatWhatsapp": "Chat on WhatsApp",
     "common.openMap": "Open in Google Maps",
     "common.feeNote":
-      "Fees and schedules are indicative and must be confirmed with ORYX admissions before payment.",
+      "Course fees are confirmed. Start dates are announced on the News & Events page — contact ORYX admissions to reserve a seat.",
     "common.indicativeFee": "Indicative fee",
     "common.notConfirmed": "To be confirmed",
     "common.loading": "Loading…",
     "common.required": "Required",
+    "common.hours": "Open daily — no weekly closing day",
+    "common.hoursLabel": "Opening hours",
+    "common.campuses": "Campuses",
+    "common.fees": "Course fees",
+    "common.photoPlaceholder": "Real photo coming soon",
+    "common.viewMap": "View on map",
 
     // Home
     "home.hero.eyebrow": "Hospitality & Cruise Ship Training · Yangon",
@@ -72,14 +78,22 @@ export const translations = {
       "ORYX is a hospitality and cruise ship training center in Yangon, Myanmar. We focus on practical service skills, professional standards and the confidence needed to work in hotels, restaurants and cruise ship operations.",
     "home.hero.ctaPrimary": "Explore Courses",
     "home.hero.ctaSecondary": "Apply for Admission",
-    "home.hero.fact1Label": "Campus",
-    "home.hero.fact1Value": "Asia Plaza, Kyauktada",
+    "home.hero.fact1Label": "Campuses",
+    "home.hero.fact1Value": "2 campuses · Yangon",
     "home.hero.fact2Label": "Instruction",
     "home.hero.fact2Value": "English & Myanmar",
     "home.hero.fact3Label": "Programs",
     "home.hero.fact3Value": "6 career-focused courses",
     "home.hero.imageAlt":
-      "Illustrative photograph of a professional hospitality environment",
+      "ORYX students practising hospitality service in a training room",
+    "home.hero.carouselLabel": "ORYX training centre photos",
+    "home.hero.prevSlide": "Previous photo",
+    "home.hero.nextSlide": "Next photo",
+    "home.hero.goToSlide": "Go to photo",
+    "home.hero.slide1Title": "Practical hospitality training",
+    "home.hero.slide2Title": "Hands-on service skills",
+    "home.hero.slide3Title": "Two campuses in Yangon",
+    "home.hero.slide4Title": "Trainers with industry experience",
     "home.stats.students": "Students trained",
     "home.stats.faculty": "Faculty & trainers",
     "home.stats.areas": "Training areas",
@@ -165,7 +179,7 @@ export const translations = {
     "home.cta.primary": "Apply for Admission",
     "home.cta.secondary": "Call Admissions",
     "home.disclaimer":
-      "Some photographs on this website are illustrative stock images. Course schedules and fees are confirmed at the time of admission.",
+      "Course schedules and start dates are confirmed at the time of admission. Fees shown are confirmed by ORYX.",
 
     // About
     "about.hero.eyebrow": "About Us",
@@ -235,7 +249,7 @@ export const translations = {
     "courses.filter.operations": "Hotel Operations",
     "courses.empty": "No courses match this category yet.",
     "courses.feeNote":
-      "Fees shown are indicative. Please confirm the current fee, schedule and available seats with admissions.",
+      "Course fees are confirmed. Start dates are announced on the News & Events page — contact admissions to reserve a seat.",
     "course.detail.overview": "Course Overview",
     "course.detail.objectives": "What you will learn",
     "course.detail.curriculum": "Curriculum",
@@ -246,6 +260,22 @@ export const translations = {
       "Send an admission inquiry and our team will confirm the next batch, current fee and application steps.",
     "course.detail.related": "Other courses",
     "course.detail.notFound": "Course not found",
+    "course.detail.faqSubtitle":
+      "Quick answers about duration, fees, schedule and the next start date for this course.",
+    "course.faq.title": "Frequently asked questions",
+    "course.faq.durationQ": "How long is the {course} course?",
+    "course.faq.feeQ": "How much is the {course} course fee?",
+    "course.faq.scheduleQ": "When are {course} classes held?",
+    "course.faq.startQ": "When does the next {course} batch start?",
+    "course.faq.requirementsQ": "What are the entry requirements for {course}?",
+    "course.faq.durationA":
+      "{course} takes {duration}. Classes are held on {schedule}, {time}.",
+    "course.faq.feeA":
+      "The {course} course fee is {fee}. Please confirm the current fee and available seats with ORYX admissions before payment.",
+    "course.faq.scheduleA": "{course} classes are held on {schedule} from {time}.",
+    "course.faq.startA":
+      "Start dates are announced in the News & Events section. Contact ORYX admissions to reserve a seat for the next batch.",
+    "course.faq.requirementsA": "{requirements}",
 
     // Instructors
     "instructors.hero.eyebrow": "Instructors",
@@ -294,7 +324,7 @@ export const translations = {
     "campus.location.eyebrow": "Our Campus",
     "campus.location.title": "Asia Plaza, Kyauktada",
     "campus.location.body":
-      "The campus is located at Asia Plaza, Kyauktada Township, Yangon. Please contact admissions before visiting so that the team can receive you and confirm the training schedule.",
+      "The main campus is at Asia Plaza, Kyauktada Township, Yangon. ORYX also has a second campus in Yangon; its address and map will be announced here once confirmed. Please contact admissions before visiting.",
     "campus.facilities.eyebrow": "Facilities",
     "campus.facilities.title": "Training facilities",
     "campus.facilities.subtitle":
@@ -340,17 +370,17 @@ export const translations = {
     "news.hero.subtitle":
       "Confirmed batch dates, school activities and admission announcements will be published here.",
     "news.notice":
-      "The announcements below are placeholders waiting for confirmed school information. They are clearly marked and should not be treated as confirmed dates.",
-    "news.status.draft": "Awaiting confirmation",
-    "news.item1.date": "Date to be confirmed",
+      "Start dates and event announcements are published here as soon as ORYX confirms them. Contact admissions for current availability.",
+    "news.status.draft": "Coming soon",
+    "news.item1.date": "Coming soon",
     "news.item1.title": "Next course batch announcement",
     "news.item1.excerpt":
       "Confirmed start dates, class schedules and available seats for the next intake will be published here. Please contact admissions for current availability.",
-    "news.item2.date": "Date to be confirmed",
+    "news.item2.date": "Coming soon",
     "news.item2.title": "Campus activity and training updates",
     "news.item2.excerpt":
       "Updates from practical training sessions and school activities will be added when photographs and details are supplied by the school.",
-    "news.item3.date": "Date to be confirmed",
+    "news.item3.date": "Coming soon",
     "news.item3.title": "Admission information session",
     "news.item3.excerpt":
       "Details of any upcoming admission information session, including time and venue, will be announced here after confirmation.",
@@ -428,6 +458,59 @@ export const translations = {
     "admission.form.honeypot": "Leave this field empty",
 
     // Footer
+    // Fees
+    "fees.eyebrow": "Tuition & Fees",
+    "fees.title": "Clear, confirmed course fees",
+    "fees.subtitle":
+      "Fees are confirmed by ORYX. Contact admissions to reserve a seat; start dates are announced on the News & Events page.",
+    "fees.tier1.label": "On-campus or online group class",
+    "fees.tier1.detail": "Housekeeping · Food & Beverage · Front Office · Kitchen",
+    "fees.tier1.price": "300,000 MMK",
+    "fees.tier2.label": "Online one-to-one class",
+    "fees.tier2.detail": "Same four subjects with individual online coaching",
+    "fees.tier2.price": "500,000 MMK",
+    "fees.tier3.label": "Supervision training",
+    "fees.tier3.detail": "For supervisors and team leaders",
+    "fees.tier3.price": "500,000 MMK",
+    "fees.note":
+      "Fees are per learner. Contact admissions for payment options and the next available batch.",
+
+    // Campuses
+    "campus.two.eyebrow": "Our Campuses",
+    "campus.two.title": "Two campuses in Yangon",
+    "campus.two.body":
+      "ORYX trains at two locations. The main campus is at Asia Plaza, Kyauktada Township; the second campus address will be announced here once confirmed.",
+    "campus.main.badge": "Main campus",
+    "campus.second.badge": "Second campus",
+    "campus.second.name": "Second campus",
+    "campus.second.address": "Address to be announced",
+    "campus.second.status":
+      "The address and map for our second campus will be published here as soon as they are confirmed.",
+    "campus.hours.title": "Opening hours",
+    "campus.hours.body":
+      "Open every day with no weekly closing day. Contact us for today's opening hours and to arrange a campus visit.",
+
+    // Home FAQ
+    "home.faq.eyebrow": "Quick Answers",
+    "home.faq.title": "Frequently asked questions",
+    "home.faq.subtitle":
+      "Straight answers about fees, schedules, location and how to apply.",
+    "home.faq.fees.q": "How much are the course fees?",
+    "home.faq.fees.a":
+      "Housekeeping, Food & Beverage, Front Office and Kitchen courses cost 300,000 MMK on campus or in online group classes, and 500,000 MMK for online one-to-one classes. Supervision training costs 500,000 MMK.",
+    "home.faq.hours.q": "What are your opening hours?",
+    "home.faq.hours.a":
+      "ORYX is open every day and has no weekly closing day. Contact us by phone or Viber to confirm today's hours.",
+    "home.faq.where.q": "Where is ORYX located?",
+    "home.faq.where.a":
+      "You can find us at our main campus in Asia Plaza, Kyauktada Township, Yangon. A second campus address will be announced soon.",
+    "home.faq.start.q": "When does the next course start?",
+    "home.faq.start.a":
+      "Start dates are announced on the News & Events page. Contact admissions to reserve a seat and receive the next batch schedule.",
+    "home.faq.apply.q": "How do I apply for admission?",
+    "home.faq.apply.a":
+      "Send the admission inquiry form on this website or contact us by phone, Viber or WhatsApp. Our team will confirm the course, fee, schedule and available seats.",
+
     "footer.tagline":
       "Professional hospitality and cruise ship training in Yangon, Myanmar.",
     "footer.explore": "Explore",
@@ -435,7 +518,7 @@ export const translations = {
     "footer.contact": "Contact",
     "footer.rights": "All rights reserved.",
     "footer.disclaimer":
-      "ORYX publishes only verified instructor, fee, schedule and student information. Placeholder content is clearly marked. Some photographs are illustrative stock images.",
+      "ORYX publishes only verified instructor, fee, schedule and student information. Real campus photographs are added as they are supplied.",
     "footer.admin": "Admin login",
   },
 
@@ -499,11 +582,17 @@ export const translations = {
     "common.chatWhatsapp": "WhatsApp မှ ဆက်သွယ်ရန်",
     "common.openMap": "Google Maps တွင် ကြည့်ရန်",
     "common.feeNote":
-      "သင်တန်းကြေးနှင့် အချိန်ဇယားများသည် ခန့်မှန်းချက်များဖြစ်ပြီး ငွေပေးချေမှု မပြုမီ ORYX ဝင်ခွင့်ဌာနနှင့် အတည်ပြုရန် လိုအပ်ပါသည်။",
-    "common.indicativeFee": "ခန့်မှန်း သင်တန်းကြေး",
+      "သင်တန်းကြေးများ အတည်ပြုပြီးဖြစ်ပါသည်။ သင်တန်းစတင်မည့်ရက်များကို သတင်းနှင့် ဖြစ်ရပ်များ စာမျက်နှာတွင် ကြေညာပါသည် — နေရာကြိုတင်မှာယူရန် ORYX ဝင်ခွင့်ဌာနကို ဆက်သွယ်ပါ။",
+    "common.indicativeFee": "သင်တန်းကြေး",
     "common.notConfirmed": "အတည်ပြုရန် ကျန်ရှိ",
     "common.loading": "ဖွင့်နေသည်…",
     "common.required": "မဖြစ်မနေ",
+    "common.hours": "နေ့စဉ် ဖွင့်လှစ်သည် — ရုံးပိတ်ရက် မရှိပါ",
+    "common.hoursLabel": "ဖွင့်လှစ်ချိန်",
+    "common.campuses": "ကျောင်းဝင်းများ",
+    "common.fees": "သင်တန်းကြေးများ",
+    "common.photoPlaceholder": "တကယ့်ဓာတ်ပုံ မကြာမီ ထည့်သွင်းမည်",
+    "common.viewMap": "မြေပုံတွင် ကြည့်ရန်",
 
     // Home
     "home.hero.eyebrow": "ဟိုတယ်နှင့် ခရုဇ်သင်္ဘော သင်တန်း · ရန်ကုန်",
@@ -514,12 +603,20 @@ export const translations = {
     "home.hero.ctaPrimary": "သင်တန်းများ ကြည့်ရန်",
     "home.hero.ctaSecondary": "ဝင်ခွင့်လျှောက်ရန်",
     "home.hero.fact1Label": "ကျောင်းဝင်း",
-    "home.hero.fact1Value": "အာရှပလာဇာ၊ ကျောက်တံတား",
+    "home.hero.fact1Value": "ရန်ကုန် · ကျောင်းဝင်း ၂ ခု",
     "home.hero.fact2Label": "သင်ကြားမှု",
     "home.hero.fact2Value": "အင်္ဂလိပ် + မြန်မာ",
     "home.hero.fact3Label": "သင်တန်းများ",
     "home.hero.fact3Value": "အသက်မွေးဝမ်းကျောင်း သင်တန်း ၆ ခု",
-    "home.hero.imageAlt": "ပရော်ဖက်ရှင်နယ် ဟိုတယ်ဝန်ဆောင်မှု သရုပ်ဖော်ပုံ",
+    "home.hero.imageAlt": "သင်တန်းခန်းတွင် ဟိုတယ်ဝန်ဆောင်မှုကို လက်တွေ့လေ့ကျင့်နေသော ORYX ကျောင်းသားများ",
+    "home.hero.carouselLabel": "ORYX သင်တန်းကျောင်း ဓာတ်ပုံများ",
+    "home.hero.prevSlide": "ယခင်ဓာတ်ပုံ",
+    "home.hero.nextSlide": "နောက်ဓာတ်ပုံ",
+    "home.hero.goToSlide": "ဓာတ်ပုံသို့ သွားရန်",
+    "home.hero.slide1Title": "လက်တွေ့ ဟိုတယ်ဝန်ဆောင်မှု သင်တန်း",
+    "home.hero.slide2Title": "လက်တွေ့ ဝန်ဆောင်မှု စွမ်းရည်",
+    "home.hero.slide3Title": "ရန်ကုန်ရှိ ကျောင်းဝင်း ၂ ခု",
+    "home.hero.slide4Title": "လုပ်ငန်းအတွေ့အကြုံရှိ ဆရာ၊ ဆရာများ",
     "home.stats.students": "သင်တန်းဆင်းကျောင်းသား",
     "home.stats.faculty": "ဆရာ/ဆရာမများ",
     "home.stats.areas": "သင်ကြားသည့် နယ်ပယ်",
@@ -605,7 +702,7 @@ export const translations = {
     "home.cta.primary": "ဝင်ခွင့်လျှောက်ရန်",
     "home.cta.secondary": "ဝင်ခွင့်ဌာနကို ဖုန်းခေါ်ရန်",
     "home.disclaimer":
-      "ဤဝဘ်ဆိုက်ရှိ ဓာတ်ပုံအချို့သည် သရုပ်ဖော်ပုံများဖြစ်ပါသည်။ သင်တန်းအချိန်ဇယားနှင့် ကြေးများကို ဝင်ခွင့်လျှောက်ထားချိန်တွင် အတည်ပြုပါသည်။",
+      "သင်တန်းအချိန်ဇယားနှင့် စတင်မည့်ရက်များကို ဝင်ခွင့်လျှောက်ထားချိန်တွင် အတည်ပြုပါသည်။ ဖော်ပြထားသော သင်တန်းကြေးများကို ORYX မှ အတည်ပြုထားပါသည်။",
 
     // About
     "about.hero.eyebrow": "ကျွန်ုပ်တို့အကြောင်း",
@@ -675,7 +772,7 @@ export const translations = {
     "courses.filter.operations": "ဟိုတယ်လုပ်ငန်း",
     "courses.empty": "ဤအမျိုးအစားအတွက် သင်တန်း မရှိသေးပါ။",
     "courses.feeNote":
-      "ဖော်ပြထားသော ကြေးများသည် ခန့်မှန်းချက်များဖြစ်ပါသည်။ လက်ရှိကြေး၊ အချိန်ဇယားနှင့် လွတ်နေသောနေရာများကို ဝင်ခွင့်ဌာနနှင့် အတည်ပြုပါ။",
+      "သင်တန်းကြေးများ အတည်ပြုပြီးဖြစ်ပါသည်။ သင်တန်းစတင်မည့်ရက်များကို သတင်းနှင့် ဖြစ်ရပ်များ စာမျက်နှာတွင် ကြေညာပါသည် — နေရာကြိုတင်မှာယူရန် ဝင်ခွင့်ဌာနကို ဆက်သွယ်ပါ။",
     "course.detail.overview": "သင်တန်း အကြောင်းအရာ",
     "course.detail.objectives": "သင်ယူရမည့်အရာများ",
     "course.detail.curriculum": "သင်ရိုးညွှန်းတမ်း",
@@ -686,6 +783,22 @@ export const translations = {
       "ဝင်ခွင့် စုံစမ်းမေးမြန်းချက် ပို့ပါ။ ကျွန်ုပ်တို့အဖွဲ့က လာမည့်အသုတ်၊ လက်ရှိကြေးနှင့် လျှောက်ထားမှု အဆင့်များကို အတည်ပြုပေးပါမည်။",
     "course.detail.related": "အခြား သင်တန်းများ",
     "course.detail.notFound": "သင်တန်း မတွေ့ပါ",
+    "course.detail.faqSubtitle":
+      "သင်တန်းကာလ၊ ကြေး၊ အချိန်ဇယားနှင့် စတင်မည့်ရက်အကြောင်း အမြန်အဖြေများ။",
+    "course.faq.durationQ": "{course} သင်တန်းက ဘယ်လောက်ကြာမလဲ။",
+    "course.faq.feeQ": "{course} သင်တန်းကြေး ဘယ်လောက်လဲ။",
+    "course.faq.scheduleQ": "{course} သင်တန်းကို ဘယ်နေ့တွေမှာ တက်ရမလဲ။",
+    "course.faq.startQ": "နောက် {course} သင်တန်းအသုတ်ကို ဘယ်တော့ စတင်မလဲ။",
+    "course.faq.requirementsQ": "{course} သင်တန်းအတွက် ဝင်ခွင့်လိုအပ်ချက်များက ဘာတွေလဲ။",
+    "course.faq.durationA":
+      "{course} သင်တန်းသည် {duration} ကြာမြင့်ပါသည်။ သင်တန်းများကို {schedule} တွင် {time} ဖြင့် ကျင်းပပါသည်။",
+    "course.faq.feeA":
+      "{course} သင်တန်းကြေးမှာ {fee} ဖြစ်ပါသည်။ ငွေမပေးမီ လက်ရှိကြေးနှင့် လွတ်နေသောနေရာများကို ORYX ဝင်ခွင့်ဌာနနှင့် အတည်ပြုပါ။",
+    "course.faq.scheduleA":
+      "{course} သင်တန်းများကို {schedule} တွင် {time} ဖြင့် ကျင်းပပါသည်။",
+    "course.faq.startA":
+      "သင်တန်းစတင်မည့်ရက်များကို သတင်းနှင့် ဖြစ်ရပ်များ ကဏ္ဍတွင် ကြေညာပါသည်။ နောက်အသုတ်အတွက် နေရာကြိုတင်မှာယူရန် ORYX ဝင်ခွင့်ဌာနကို ဆက်သွယ်ပါ။",
+    "course.faq.requirementsA": "{requirements}",
 
     // Instructors
     "instructors.hero.eyebrow": "ဆရာများ",
@@ -734,7 +847,7 @@ export const translations = {
     "campus.location.eyebrow": "ကျောင်းဝင်း",
     "campus.location.title": "အာရှပလာဇာ၊ ကျောက်တံတား",
     "campus.location.body":
-      "ကျောင်းဝင်းသည် ရန်ကုန်မြို့ ကျောက်တံတားမြို့နယ်ရှိ အာရှပလာဇာတွင် တည်ရှိပါသည်။ လာရောက်ကြည့်ရှုမည်ဆိုပါက ကြိုတင်ဆက်သွယ်ပါ။ အဖွဲ့မှ ကြိုဆိုရန်နှင့် သင်တန်းအချိန်ဇယားကို အတည်ပြုရန် လိုအပ်ပါသည်။",
+      "အဓိကကျောင်းဝင်းသည် ရန်ကုန်မြို့ ကျောက်တံတားမြို့နယ်ရှိ အာရှပလာဇာတွင် တည်ရှိပါသည်။ ORYX တွင် ရန်ကုန်မြို့၌ ဒုတိယကျောင်းဝင်းလည်း ရှိပြီး ၎င်း၏ လိပ်စာနှင့် မြေပုံကို အတည်ပြုပြီးနောက် ဤနေရာတွင် ကြေညာပါမည်။ လာရောက်ကြည့်ရှုမီ ဝင်ခွင့်ဌာနကို ကြိုတင်ဆက်သွယ်ပါ။",
     "campus.facilities.eyebrow": "အဆောက်အအုံများ",
     "campus.facilities.title": "သင်တန်း အဆောက်အအုံများ",
     "campus.facilities.subtitle":
@@ -780,17 +893,17 @@ export const translations = {
     "news.hero.subtitle":
       "အတည်ပြုပြီး အသုတ်ရက်များ၊ ကျောင်းလှုပ်ရှားမှုများနှင့် ဝင်ခွင့်ကြေညာချက်များကို ဤနေရာတွင် ထုတ်ပြန်ပါမည်။",
     "news.notice":
-      "အောက်ပါ ကြေညာချက်များသည် ကျောင်းမှ အတည်ပြုချက် စောင့်ဆိုင်းနေသော နေရာယူ စာများဖြစ်ပါသည်။ ရှင်းလင်းစွာ မှတ်သားထားပြီး အတည်ပြုပြီး ရက်များအဖြစ် မယူဆပါနှင့်။",
-    "news.status.draft": "အတည်ပြုရန် စောင့်ဆိုင်းနေသည်",
-    "news.item1.date": "ရက် အတည်ပြုရန် ကျန်ရှိ",
+      "သင်တန်းစတင်မည့်ရက်များနှင့် ဖြစ်ရပ်ကြေညာချက်များကို ORYX မှ အတည်ပြုသည်နှင့် ဤနေရာတွင် ထုတ်ပြန်ပါမည်။ လက်ရှိ နေရာလွတ်အခြေအနေအတွက် ဝင်ခွင့်ဌာနကို ဆက်သွယ်ပါ။",
+    "news.status.draft": "မကြာမီ",
+    "news.item1.date": "မကြာမီ",
     "news.item1.title": "လာမည့် သင်တန်းအသုတ် ကြေညာချက်",
     "news.item1.excerpt":
       "လာမည့် အသုတ်အတွက် အတည်ပြုပြီး စတင်ရက်၊ သင်တန်းအချိန်ဇယားနှင့် လွတ်နေသောနေရာများကို ဤနေရာတွင် ထုတ်ပြန်ပါမည်။ လက်ရှိ နေရာလွတ်အခြေအနေကို ဝင်ခွင့်ဌာနနှင့် ဆက်သွယ်ပါ။",
-    "news.item2.date": "ရက် အတည်ပြုရန် ကျန်ရှိ",
+    "news.item2.date": "မကြာမီ",
     "news.item2.title": "ကျောင်းဝင်း လှုပ်ရှားမှုနှင့် သင်တန်း အပ်ဒိတ်များ",
     "news.item2.excerpt":
       "လက်တွေ့သင်တန်း လှုပ်ရှားမှုများနှင့် ကျောင်းလှုပ်ရှားမှုများမှ အပ်ဒိတ်များကို ကျောင်းမှ ဓာတ်ပုံနှင့် အချက်အလက်များ ရရှိသည်နှင့်အမျှ ထည့်သွင်းပါမည်။",
-    "news.item3.date": "ရက် အတည်ပြုရန် ကျန်ရှိ",
+    "news.item3.date": "မကြာမီ",
     "news.item3.title": "ဝင်ခွင့် အချက်အလက် ရှင်းလင်းပွဲ",
     "news.item3.excerpt":
       "လာမည့် ဝင်ခွင့် အချက်အလက် ရှင်းလင်းပွဲ၏ အချိန်နှင့် နေရာအပါအဝင် အသေးစိတ်ကို အတည်ပြုပြီးနောက် ဤနေရာတွင် ကြေညာပါမည်။",
@@ -868,6 +981,59 @@ export const translations = {
     "admission.form.honeypot": "ဤကွက်လပ်ကို ဗလာထားပါ",
 
     // Footer
+    // Fees
+    "fees.eyebrow": "သင်တန်းကြေးနှင့် အခကြေးငွေ",
+    "fees.title": "ရှင်းလင်းပြီး အတည်ပြုထားသော သင်တန်းကြေးများ",
+    "fees.subtitle":
+      "သင်တန်းကြေးများကို ORYX မှ အတည်ပြုပြီးဖြစ်ပါသည်။ နေရာကြိုတင်မှာယူရန် ဝင်ခွင့်ဌာနကို ဆက်သွယ်ပါ။ သင်တန်းစတင်မည့်ရက်များကို သတင်းနှင့် ဖြစ်ရပ်များ စာမျက်နှာတွင် ကြေညာပါသည်။",
+    "fees.tier1.label": "ကျောင်းတွင် သို့မဟုတ် အွန်လိုင်း အဖွဲ့သင်တန်း",
+    "fees.tier1.detail": "အခန်းထိန်းသိမ်းမှု · အစားအသောက်နှင့် ဝန်ဆောင်မှု · ဧည့်ကြို · ချက်ပြုတ်မှု",
+    "fees.tier1.price": "၃၀၀,၀၀၀ ကျပ်",
+    "fees.tier2.label": "အွန်လိုင်း တစ်ဦးချင်း သင်တန်း",
+    "fees.tier2.detail": "အထက်ပါ ဘာသာရပ် ၄ ခုအတွက် အွန်လိုင်း တစ်ဦးချင်း သင်ကြားမှု",
+    "fees.tier2.price": "၅၀၀,၀၀၀ ကျပ်",
+    "fees.tier3.label": "ကြီးကြပ်မှု သင်တန်း",
+    "fees.tier3.detail": "ကြီးကြပ်သူနှင့် အဖွဲ့ခေါင်းဆောင်များအတွက်",
+    "fees.tier3.price": "၅၀၀,၀၀၀ ကျပ်",
+    "fees.note":
+      "သင်တန်းကြေးသည် တစ်ဦးချင်းအတွက် ဖြစ်ပါသည်။ ငွေပေးချေမှုနည်းလမ်းနှင့် လာမည့်အသုတ်အတွက် ဝင်ခွင့်ဌာနကို ဆက်သွယ်ပါ။",
+
+    // Campuses
+    "campus.two.eyebrow": "ကျွန်ုပ်တို့၏ ကျောင်းဝင်းများ",
+    "campus.two.title": "ရန်ကုန်ရှိ ကျောင်းဝင်း ၂ ခု",
+    "campus.two.body":
+      "ORYX သည် နေရာ ၂ ခုတွင် သင်ကြားပေးပါသည်။ အဓိကကျောင်းဝင်းသည် ကျောက်တံတားမြို့နယ် အာရှပလာဇာတွင် ရှိပြီး ဒုတိယကျောင်းဝင်း၏ လိပ်စာကို အတည်ပြုပြီးနောက် ဤနေရာတွင် ကြေညာပါမည်။",
+    "campus.main.badge": "အဓိကကျောင်းဝင်း",
+    "campus.second.badge": "ဒုတိယကျောင်းဝင်း",
+    "campus.second.name": "ဒုတိယ ကျောင်းဝင်း",
+    "campus.second.address": "လိပ်စာ မကြာမီ ကြေညာမည်",
+    "campus.second.status":
+      "ဒုတိယကျောင်းဝင်း၏ လိပ်စာနှင့် မြေပုံကို အတည်ပြုပြီးသည်နှင့် ဤနေရာတွင် ထုတ်ပြန်ပါမည်။",
+    "campus.hours.title": "ဖွင့်လှစ်ချိန်",
+    "campus.hours.body":
+      "နေ့စဉ် ဖွင့်လှစ်ပြီး ရုံးပိတ်ရက် မရှိပါ။ ယနေ့ ဖွင့်ချိန်နှင့် ကျောင်းဝင်းလာရောက်ကြည့်ရှုရန် ဆက်သွယ်ပါ။",
+
+    // Home FAQ
+    "home.faq.eyebrow": "အမြန်ဖြေကြားချက်များ",
+    "home.faq.title": "အမေးများသော မေးခွန်းများ",
+    "home.faq.subtitle":
+      "သင်တန်းကြေး၊ အချိန်ဇယား၊ တည်နေရာနှင့် လျှောက်ထားနည်းအကြောင်း တိုက်ရိုက်အဖြေများ။",
+    "home.faq.fees.q": "သင်တန်းကြေးများ ဘယ်လောက်လဲ။",
+    "home.faq.fees.a":
+      "အခန်းထိန်းသိမ်းမှု၊ အစားအသောက်နှင့် ဝန်ဆောင်မှု၊ ဧည့်ကြိုနှင့် ချက်ပြုတ်မှု သင်တန်းများသည် ကျောင်းတွင် သို့မဟုတ် အွန်လိုင်း အဖွဲ့သင်တန်းအတွက် ၃၀၀,၀၀၀ ကျပ်၊ အွန်လိုင်း တစ်ဦးချင်းသင်တန်းအတွက် ၅၀၀,၀၀၀ ကျပ်ဖြစ်ပါသည်။ ကြီးကြပ်မှုသင်တန်းသည် ၅၀၀,၀၀၀ ကျပ်ဖြစ်ပါသည်။",
+    "home.faq.hours.q": "ဖွင့်လှစ်ချိန် ဘယ်လောက်လဲ။",
+    "home.faq.hours.a":
+      "ORYX သည် နေ့စဉ်ဖွင့်လှစ်ပြီး ရုံးပိတ်ရက် မရှိပါ။ ယနေ့ ဖွင့်ချိန်ကို ဖုန်း သို့မဟုတ် Viber မှ ဆက်သွယ်အတည်ပြုပါ။",
+    "home.faq.where.q": "ORYX သည် ဘယ်နေရာတွင် ရှိသနည်း။",
+    "home.faq.where.a":
+      "အဓိကကျောင်းဝင်းသည် ရန်ကုန်မြို့ ကျောက်တံတားမြို့နယ် အာရှပလာဇာတွင် ရှိပါသည်။ ဒုတိယကျောင်းဝင်း လိပ်စာကို မကြာမီ ကြေညာပါမည်။",
+    "home.faq.start.q": "နောက်သင်တန်းအသုတ် ဘယ်တော့စတင်မလဲ။",
+    "home.faq.start.a":
+      "သင်တန်းစတင်မည့်ရက်များကို သတင်းနှင့် ဖြစ်ရပ်များ စာမျက်နှာတွင် ကြေညာပါသည်။ နေရာကြိုတင်မှာယူရန် နှင့် လာမည့်အသုတ်အချိန်ဇယား ရရှိရန် ဝင်ခွင့်ဌာနကို ဆက်သွယ်ပါ။",
+    "home.faq.apply.q": "ဝင်ခွင့်လျှောက်ထားဖို့ ဘယ်လိုလုပ်ရမလဲ။",
+    "home.faq.apply.a":
+      "ဤဝက်ဘ်ဆိုက်ရှိ ဝင်ခွင့်စုံစမ်းမေးမြန်းမှုပုံစံကို ဖြည့်ပါ သို့မဟုတ် ဖုန်း၊ Viber၊ WhatsApp ဖြင့် ဆက်သွယ်ပါ။ ကျွန်ုပ်တို့အဖွဲ့မှ သင်တန်း၊ ကြေး၊ အချိန်ဇယားနှင့် လွတ်နေသောနေရာများကို အတည်ပြုပေးပါမည်။",
+
     "footer.tagline":
       "ရန်ကုန်၊ မြန်မာတွင် ပရော်ဖက်ရှင်နယ် ဟိုတယ်နှင့် ခရုဇ်သင်္ဘော သင်တန်းများ။",
     "footer.explore": "လေ့လာရန်",
@@ -875,7 +1041,7 @@ export const translations = {
     "footer.contact": "ဆက်သွယ်ရန်",
     "footer.rights": "မူပိုင်ခွင့် အားလုံး လက်ဝယ်ရှိသည်။",
     "footer.disclaimer":
-      "ORYX သည် အတည်ပြုပြီး ဆရာ၊ ကြေး၊ အချိန်ဇယားနှင့် ကျောင်းသား အချက်အလက်များကိုသာ ထုတ်ပြန်ပါသည်။ နေရာယူ စာများကို ရှင်းလင်းစွာ မှတ်သားထားပါသည်။ ဓာတ်ပုံအချို့သည် သရုပ်ဖော်ပုံများဖြစ်ပါသည်။",
+      "ORYX သည် အတည်ပြုပြီး ဆရာ၊ ကြေး၊ အချိန်ဇယားနှင့် ကျောင်းသား အချက်အလက်များကိုသာ ထုတ်ပြန်ပါသည်။ တကယ့်ကျောင်းဝင်းဓာတ်ပုံများကို ရရှိသည်နှင့်အမျှ ထည့်သွင်းပါသည်။",
     "footer.admin": "အက်ဒမင် ဝင်ရန်",
   },
 } as const;

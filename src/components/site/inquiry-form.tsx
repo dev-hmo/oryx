@@ -117,7 +117,7 @@ export function InquiryForm({
     if (status === "success") {
         return (
             <div
-                className="rounded-sm border border-gold-300 bg-gold-50 p-6 sm:p-8"
+                className="rounded-[1.5rem] border border-gold-300 bg-gold-50 p-6 sm:p-8"
                 role="status"
                 aria-live="polite"
             >
@@ -157,7 +157,7 @@ export function InquiryForm({
             {status === "error" ? (
                 <div
                     role="alert"
-                    className="flex items-start gap-3 rounded-sm border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+                    className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
                 >
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     <span>
@@ -295,10 +295,10 @@ export function InquiryForm({
                     ).map(([value, label]) => (
                         <label
                             key={value}
-                            className={`flex cursor-pointer items-center gap-2 rounded-sm border px-3 py-2.5 text-xs font-semibold transition-colors ${
+                            className={`flex cursor-pointer items-center gap-2 rounded-full border px-3 py-2.5 text-xs font-semibold transition-colors ${
                                 form.preferredContact === value
-                                    ? "border-gold-500 bg-gold-50 text-navy-900"
-                                    : "border-navy-900/15 bg-white text-charcoal/65 hover:border-navy-900/30"
+                                    ? "border-gold-500 bg-gold-50 text-navy-950"
+                                    : "border-navy-900/15 bg-card text-charcoal/65 hover:border-gold-400"
                             }`}
                         >
                             <input

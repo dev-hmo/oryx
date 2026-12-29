@@ -24,18 +24,16 @@ export type Course = {
   time: LocalizedText;
   startDate: LocalizedText;
   batch: LocalizedText;
-  /** Indicative fee taken from the existing school material. Confirm before payment. */
+  /** Confirmed course fee text for display. */
   fee: LocalizedText;
+  /** Numeric fee in MMK for schema.org Offer. */
+  feeAmount: number;
   objectives: LocalizedText[];
   curriculum: CurriculumModule[];
   requirements: LocalizedText[];
   trainingMethod: LocalizedText[];
-  image: string;
   featured?: boolean;
 };
-
-const image = (id: string) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1200&q=80`;
 
 export const courses: Course[] = [
   {
@@ -66,9 +64,10 @@ export const courses: Course[] = [
       en: "9:00 AM – 12:00 PM",
       my: "နံနက် ၉:၀၀ – နေ့လယ် ၁၂:၀၀",
     },
-    startDate: { en: "To be confirmed", my: "အတည်ပြုရန် ကျန်ရှိ" },
+    startDate: { en: "Announced on News & Events", my: "သတင်းနှင့် ဖြစ်ရပ်များတွင် ကြေညာမည်" },
     batch: { en: "Next batch", my: "လာမည့်အသုတ်" },
-    fee: { en: "300,000 MMK (indicative)", my: "၃၀၀,၀၀၀ ကျပ် (ခန့်မှန်း)" },
+    fee: { en: "300,000 MMK", my: "၃၀၀,၀၀၀ ကျပ်" },
+    feeAmount: 300000,
     objectives: [
       {
         en: "Set up and reset a restaurant table to a professional standard.",
@@ -201,7 +200,6 @@ export const courses: Course[] = [
         my: "ဝန်ဆောင်မှုစံနှုန်းများနှင့် နှိုင်းယှဉ်၍ တိုက်ရိုက် အကြံပြုချက် ပေးခြင်း။",
       },
     ],
-    image: image("photo-1414235077428-338989a2e8c0"),
     featured: true,
   },
   {
@@ -229,9 +227,10 @@ export const courses: Course[] = [
       en: "9:00 AM – 12:00 PM",
       my: "နံနက် ၉:၀၀ – နေ့လယ် ၁၂:၀၀",
     },
-    startDate: { en: "To be confirmed", my: "အတည်ပြုရန် ကျန်ရှိ" },
+    startDate: { en: "Announced on News & Events", my: "သတင်းနှင့် ဖြစ်ရပ်များတွင် ကြေညာမည်" },
     batch: { en: "Next batch", my: "လာမည့်အသုတ်" },
-    fee: { en: "300,000 MMK (indicative)", my: "၃၀၀,၀၀၀ ကျပ် (ခန့်မှန်း)" },
+    fee: { en: "300,000 MMK", my: "၃၀၀,၀၀၀ ကျပ်" },
+    feeAmount: 300000,
     objectives: [
       {
         en: "Work safely and hygienically in a professional kitchen.",
@@ -364,7 +363,6 @@ export const courses: Course[] = [
         my: "စံနှုန်း ချက်ပြုတ်နည်းနှင့် နည်းလမ်းအတိုင်း ထပ်ခါတလဲလဲ လေ့ကျင့်မှု။",
       },
     ],
-    image: image("photo-1556910103-1c02745aae4d"),
     featured: true,
   },
   {
@@ -395,9 +393,10 @@ export const courses: Course[] = [
       en: "1:00 PM – 4:00 PM",
       my: "နေ့လယ် ၁:၀၀ – ညနေ ၄:၀၀",
     },
-    startDate: { en: "To be confirmed", my: "အတည်ပြုရန် ကျန်ရှိ" },
+    startDate: { en: "Announced on News & Events", my: "သတင်းနှင့် ဖြစ်ရပ်များတွင် ကြေညာမည်" },
     batch: { en: "Next batch", my: "လာမည့်အသုတ်" },
-    fee: { en: "300,000 MMK (indicative)", my: "၃၀၀,၀၀၀ ကျပ် (ခန့်မှန်း)" },
+    fee: { en: "300,000 MMK", my: "၃၀၀,၀၀၀ ကျပ်" },
+    feeAmount: 300000,
     objectives: [
       {
         en: "Understand the main departments and entry-level roles on a cruise ship.",
@@ -530,7 +529,6 @@ export const courses: Course[] = [
         my: "ကိုယ်ပိုင်အသွင်အပြင်နှင့် ပရော်ဖက်ရှင်နယ် တင်ပြမှု လမ်းညွှန်ချက်။",
       },
     ],
-    image: image("photo-1548574505-5e239809ee19"),
     featured: true,
   },
   {
@@ -561,9 +559,10 @@ export const courses: Course[] = [
       en: "9:00 AM – 12:00 PM",
       my: "နံနက် ၉:၀၀ – နေ့လယ် ၁၂:၀၀",
     },
-    startDate: { en: "To be confirmed", my: "အတည်ပြုရန် ကျန်ရှိ" },
+    startDate: { en: "Announced on News & Events", my: "သတင်းနှင့် ဖြစ်ရပ်များတွင် ကြေညာမည်" },
     batch: { en: "Next batch", my: "လာမည့်အသုတ်" },
-    fee: { en: "600,000 MMK (indicative)", my: "၆၀၀,၀၀၀ ကျပ် (ခန့်မှန်း)" },
+    fee: { en: "300,000 MMK", my: "၃၀၀,၀၀၀ ကျပ်" },
+    feeAmount: 300000,
     objectives: [
       {
         en: "Understand the roles and standards of core hotel departments.",
@@ -659,7 +658,7 @@ export const courses: Course[] = [
           },
           {
             en: "Teamwork and shift handover",
-            my: "အဖွဲ့လိုက်လုပ်ဆောင်မှုနှင့် ဆhift တာဝန်လွှဲပြောင်းမှု",
+            my: "အဖွဲ့လိုက်လုပ်ဆောင်မှုနှင့် အလှည့်ကျ တာဝန်လွှဲပြောင်းမှု",
           },
           {
             en: "Interview and CV preparation",
@@ -696,7 +695,6 @@ export const courses: Course[] = [
         my: "ဟိုတယ်ဝန်ဆောင်မှု စံနှုန်းများနှင့် နှိုင်းယှဉ် အကြံပြုချက်နှင့် အကဲဖြတ်မှု။",
       },
     ],
-    image: image("photo-1566073771259-6a8506099945"),
   },
   {
     slug: "galley-utility-operation",
@@ -723,9 +721,10 @@ export const courses: Course[] = [
       en: "9:00 AM – 12:00 PM",
       my: "နံနက် ၉:၀၀ – နေ့လယ် ၁၂:၀၀",
     },
-    startDate: { en: "To be confirmed", my: "အတည်ပြုရန် ကျန်ရှိ" },
+    startDate: { en: "Announced on News & Events", my: "သတင်းနှင့် ဖြစ်ရပ်များတွင် ကြေညာမည်" },
     batch: { en: "Next batch", my: "လာမည့်အသုတ်" },
-    fee: { en: "300,000 MMK (indicative)", my: "၃၀၀,၀၀၀ ကျပ် (ခန့်မှန်း)" },
+    fee: { en: "300,000 MMK", my: "၃၀၀,၀၀၀ ကျပ်" },
+    feeAmount: 300000,
     objectives: [
       {
         en: "Follow correct dishwashing and pot washing procedures.",
@@ -777,7 +776,7 @@ export const courses: Course[] = [
         topics: [
           {
             en: "Three-compartment sink and machine washing",
-            my: "အကန့်သုံးခန်း စink နှင့် စက်ဖြင့် ဆေးကြောမှု",
+            my: "သုံးခန်း ပန်းကန်ဆေးစင်နှင့် စက်ဖြင့် ဆေးကြောမှု",
           },
           {
             en: "Drying, storage and cross-contamination prevention",
@@ -858,7 +857,6 @@ export const courses: Course[] = [
         my: "ဘေးကင်းရေး စစ်ဆေးမှုများနှင့် အကြံပြုချက်များ။",
       },
     ],
-    image: image("photo-1556911220-bff31c812dba"),
   },
   {
     slug: "housekeeping-operation",
@@ -888,9 +886,10 @@ export const courses: Course[] = [
       en: "9:00 AM – 12:00 PM",
       my: "နံနက် ၉:၀၀ – နေ့လယ် ၁၂:၀၀",
     },
-    startDate: { en: "To be confirmed", my: "အတည်ပြုရန် ကျန်ရှိ" },
+    startDate: { en: "Announced on News & Events", my: "သတင်းနှင့် ဖြစ်ရပ်များတွင် ကြေညာမည်" },
     batch: { en: "Next batch", my: "လာမည့်အသုတ်" },
-    fee: { en: "300,000 MMK (indicative)", my: "၃၀၀,၀၀၀ ကျပ် (ခန့်မှန်း)" },
+    fee: { en: "300,000 MMK", my: "၃၀၀,၀၀၀ ကျပ်" },
+    feeAmount: 300000,
     objectives: [
       {
         en: "Understand housekeeping roles, standards and room types.",
@@ -990,7 +989,7 @@ export const courses: Course[] = [
           },
           {
             en: "Teamwork and shift handover",
-            my: "အဖွဲ့လိုက်လုပ်ဆောင်မှုနှင့် ဆhift တာဝန်လွှဲပြောင်းမှု",
+            my: "အဖွဲ့လိုက်လုပ်ဆောင်မှုနှင့် အလှည့်ကျ တာဝန်လွှဲပြောင်းမှု",
           },
         ],
       },
@@ -1023,7 +1022,6 @@ export const courses: Course[] = [
         my: "ဟိုတယ်အခန်း စံနှုန်းများနှင့် နှိုင်းယှဉ် အကြံပြုချက်။",
       },
     ],
-    image: image("photo-1582719478250-c89cae4dc85b"),
   },
 ];
 

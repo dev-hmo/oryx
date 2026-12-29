@@ -3,35 +3,52 @@
 @custom-variant dark (&:is(.dark, .dark *));
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   ORYX brand design tokens
-   Navy + gold, ivory + charcoal. Used by the public website.
+   ORYX editorial design system (2026 refresh)
+   Warm Burmese editorial: lacquer teal, terracotta clay, sand paper, espresso ink.
+   Token names keep the historic "navy/gold" keys so every component inherits
+   the new palette automatically.
    ───────────────────────────────────────────────────────────────────────────── */
 :root {
-  --background: #faf7f0;
-  --foreground: #22282f;
+  --background: #f7faff;
+  --foreground: #24324a;
 
-  --navy-950: #06172b;
-  --navy-900: #0a2540;
-  --navy-800: #0f3155;
-  --navy-700: #163f6b;
-  --navy-600: #1d4e82;
-  --navy-500: #2a6399;
-  --navy-200: #c7d7e5;
-  --navy-100: #dce7f1;
-  --navy-50: #eff4f8;
+  /* Trust-blue scale: bright cobalt for brand, deep marine for ink. */
+  --navy-950: #0b2a5b;
+  --navy-900: #123a78;
+  --navy-800: #164a96;
+  --navy-700: #1b5cb5;
+  --navy-600: #1f6fd1;
+  --navy-500: #3b8bea;
+  --navy-200: #b9d5f8;
+  --navy-100: #d9e8fd;
+  --navy-50: #eef5ff;
 
-  --gold-700: #85662f;
-  --gold-600: #9c7a3c;
-  --gold-500: #b8934f;
-  --gold-400: #c9a55f;
-  --gold-300: #dbbe86;
-  --gold-200: #ebd7b0;
-  --gold-100: #f6ebd6;
-  --gold-50: #fbf6ec;
+  /* Warm sun-amber accent (used for highlights and primary calls to action). */
+  --gold-800: #78350f;
+  --gold-700: #92400e;
+  --gold-600: #b45309;
+  --gold-500: #d97706;
+  --gold-400: #f59e0b;
+  --gold-300: #fbbf24;
+  --gold-200: #fde68a;
+  --gold-100: #fef3c7;
+  --gold-50: #fffbeb;
 
-  --ivory: #faf7f0;
-  --ivory-dark: #f3ede2;
-  --charcoal: #22282f;
+  --ivory: #f7faff;
+  --ivory-dark: #edf4ff;
+  --paper-card: #ffffff;
+  --charcoal: #24324a;
+
+  /* Self-hosted font stacks (loaded through @fontsource packages). */
+  --font-fraunces-stack: "Fraunces Variable", Georgia, serif;
+  --font-manrope-stack: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-myanmar-sans: "Noto Sans Myanmar Variable", sans-serif;
+  --font-myanmar-serif: "Noto Serif Myanmar", Georgia, serif;
+  --clay-600: #b45309;
+  --clay-500: #d97706;
+  --clay-100: #fef3c7;
+  --teal-700: #123a78;
+  --teal-100: #d9e8fd;
 }
 
 @theme inline {
@@ -48,6 +65,7 @@
   --color-navy-100: var(--navy-100);
   --color-navy-50: var(--navy-50);
 
+  --color-gold-800: var(--gold-800);
   --color-gold-700: var(--gold-700);
   --color-gold-600: var(--gold-600);
   --color-gold-500: var(--gold-500);
@@ -59,7 +77,13 @@
 
   --color-ivory: var(--ivory);
   --color-ivory-dark: var(--ivory-dark);
+  --color-card: var(--paper-card);
   --color-charcoal: var(--charcoal);
+  --color-clay-600: var(--clay-600);
+  --color-clay-500: var(--clay-500);
+  --color-clay-100: var(--clay-100);
+  --color-teal-700: var(--teal-700);
+  --color-teal-100: var(--teal-100);
 
   --color-brand-950: var(--navy-950);
   --color-brand-900: var(--navy-900);
@@ -73,10 +97,12 @@
   --color-brand-100: var(--navy-100);
   --color-brand-50: var(--navy-50);
 
-  --font-sans: var(--font-manrope), var(--font-myanmar), ui-sans-serif, system-ui,
-    sans-serif;
-  --font-display: var(--font-playfair), var(--font-myanmar), Georgia, serif;
-  --font-myanmar: var(--font-myanmar), sans-serif;
+  --font-sans: var(--font-manrope-stack), var(--font-myanmar-sans), ui-sans-serif,
+    system-ui, sans-serif;
+  --font-display: var(--font-fraunces-stack), var(--font-myanmar-serif), Georgia,
+    serif;
+  --font-myanmar: var(--font-myanmar-sans), sans-serif;
+  --font-myanmar-display: var(--font-myanmar-serif), Georgia, serif;
 }
 
 /* Admin panel keeps its optional dark theme. Public pages are light-only. */
@@ -102,14 +128,57 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold-500);
+  outline: 2px solid var(--navy-600);
   outline-offset: 3px;
 }
 
-/* Myanmar text needs a little extra line-height to feel comfortable. */
+/* Myanmar text needs extra line-height and looser tracking to feel comfortable. */
 :lang(my) body,
 [data-locale="my"] {
   line-height: 1.9;
+}
+
+:lang(my) h1,
+:lang(my) h2,
+:lang(my) h3,
+:lang(my) h4,
+[data-locale="my"] h1,
+[data-locale="my"] h2,
+[data-locale="my"] h3,
+[data-locale="my"] h4,
+:lang(my) .font-display,
+[data-locale="my"] .font-display {
+  line-height: 1.5;
+  letter-spacing: 0;
+  /* Break Burmese headings at phrase boundaries; only split a word when it
+     truly cannot fit on one line (small phones). */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+:lang(my) .eyebrow,
+[data-locale="my"] .eyebrow {
+  letter-spacing: 0.03em;
+  text-transform: none;
+  font-size: 0.78rem;
+}
+
+:lang(my) .btn,
+[data-locale="my"] .btn {
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+
+:lang(my) .font-display,
+[data-locale="my"] .font-display {
+  font-family: var(--font-myanmar-display), Georgia, serif;
+}
+
+:lang(my) .tracking-tight,
+:lang(my) .tracking-wide,
+:lang(my) .tracking-wider,
+:lang(my) .tracking-widest {
+  letter-spacing: 0.01em;
 }
 
 /* ── Public layout utilities ─────────────────────────────────────────────── */
@@ -139,10 +208,10 @@ body {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.72rem;
+  gap: 0.6rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gold-600);
 }
@@ -150,33 +219,37 @@ body {
 .eyebrow::before {
   content: "";
   display: inline-block;
-  width: 1.75rem;
-  height: 1px;
+  width: 0.5rem;
+  height: 0.5rem;
   background: var(--gold-500);
+  transform: rotate(45deg);
+  border-radius: 1px;
 }
 
 .gold-rule {
   height: 2px;
-  width: 3.5rem;
-  background: linear-gradient(90deg, var(--gold-500), var(--gold-200));
+  width: 4rem;
+  background: linear-gradient(90deg, var(--gold-500), transparent);
+  border-radius: 999px;
 }
 
 .card-lux {
-  background: #ffffff;
-  border: 1px solid rgba(10, 37, 64, 0.08);
-  box-shadow: 0 1px 2px rgba(10, 37, 64, 0.04),
-    0 18px 40px -30px rgba(10, 37, 64, 0.35);
+  background: var(--paper-card);
+  border: 1px solid rgba(18, 58, 120, 0.1);
+  border-radius: 1.75rem;
+  box-shadow: 0 1px 2px rgba(15, 46, 99, 0.04),
+    0 24px 48px -32px rgba(15, 46, 99, 0.22);
 }
 
 .card-lux-hover {
-  transition: transform 300ms ease, box-shadow 300ms ease,
-    border-color 300ms ease;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 320ms ease, border-color 320ms ease;
 }
 
 .card-lux-hover:hover {
-  transform: translateY(-4px);
-  border-color: rgba(184, 147, 79, 0.45);
-  box-shadow: 0 24px 48px -28px rgba(10, 37, 64, 0.4);
+  transform: translateY(-6px);
+  border-color: rgba(217, 119, 6, 0.45);
+  box-shadow: 0 28px 52px -28px rgba(15, 46, 99, 0.28);
 }
 
 .btn {
@@ -184,13 +257,13 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.85rem 1.6rem;
+  padding: 0.85rem 1.7rem;
   font-size: 0.875rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  border-radius: 0.25rem;
+  letter-spacing: 0.015em;
+  border-radius: 999px;
   transition: background-color 200ms ease, color 200ms ease,
-    border-color 200ms ease, transform 200ms ease;
+    border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
 }
 
 .btn:active {
@@ -198,64 +271,66 @@ body {
 }
 
 .btn-gold {
-  background: var(--gold-500);
-  color: var(--navy-950);
+  background: var(--gold-600);
+  color: #ffffff;
+  box-shadow: 0 14px 28px -14px rgba(180, 83, 9, 0.55);
 }
 
 .btn-gold:hover {
-  background: var(--gold-400);
+  background: var(--gold-700);
 }
 
 .btn-navy {
-  background: var(--navy-900);
+  background: var(--navy-800);
   color: #ffffff;
+  box-shadow: 0 14px 28px -16px rgba(18, 58, 120, 0.55);
 }
 
 .btn-navy:hover {
-  background: var(--navy-800);
+  background: var(--navy-700);
 }
 
 .btn-outline {
-  border: 1px solid rgba(10, 37, 64, 0.25);
+  border: 1px solid rgba(18, 58, 120, 0.28);
   color: var(--navy-900);
   background: transparent;
 }
 
 .btn-outline:hover {
-  border-color: var(--navy-900);
-  background: rgba(10, 37, 64, 0.04);
+  border-color: var(--navy-800);
+  background: rgba(18, 58, 120, 0.06);
 }
 
 .btn-outline-light {
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.45);
   color: #ffffff;
   background: transparent;
 }
 
 .btn-outline-light:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.75);
 }
 
 .input-lux {
   width: 100%;
-  border-radius: 0.25rem;
-  border: 1px solid rgba(10, 37, 64, 0.18);
+  border-radius: 0.9rem;
+  border: 1px solid rgba(18, 58, 120, 0.18);
   background: #ffffff;
-  padding: 0.75rem 0.9rem;
+  padding: 0.8rem 1rem;
   font-size: 0.9rem;
   color: var(--charcoal);
   transition: border-color 200ms ease, box-shadow 200ms ease;
 }
 
 .input-lux::placeholder {
-  color: rgba(34, 40, 47, 0.4);
+  color: rgba(36, 50, 74, 0.45);
 }
 
 .input-lux:focus {
   outline: none;
-  border-color: var(--gold-500);
-  box-shadow: 0 0 0 3px rgba(184, 147, 79, 0.15);
+  border-color: var(--navy-600);
+  box-shadow: 0 0 0 4px rgba(31, 111, 209, 0.16);
 }
 
 .input-lux[aria-invalid="true"] {
@@ -264,32 +339,100 @@ body {
 
 .label-lux {
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.45rem;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--navy-800);
 }
 
-/* Subtle paper texture for large ivory surfaces */
+/* Round ornament dot used beside eyebrows on dark panels */
+.eyebrow-light {
+  color: var(--gold-300);
+}
+
+.eyebrow-light::before {
+  background: var(--gold-400);
+}
+
+/* Soft lifted shadow for floating cards */
+.shadow-warm {
+  box-shadow: 0 2px 4px rgba(15, 46, 99, 0.04),
+    0 30px 60px -38px rgba(15, 46, 99, 0.3);
+}
+
+/* Thin decorative rule with a diamond in the middle */
+.rule-ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--gold-500);
+}
+
+.rule-ornament::before,
+.rule-ornament::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.rule-ornament::after {
+  flex: 0 0 2.5rem;
+}
+
+/* Bright, airy cloud-paper background for large page surfaces */
 .bg-paper {
   background-color: var(--ivory);
   background-image: radial-gradient(
-      rgba(10, 37, 64, 0.035) 0.5px,
-      transparent 0.5px
+      rgba(18, 58, 120, 0.07) 0.6px,
+      transparent 0.6px
+    ),
+    radial-gradient(
+      circle at 88% 8%,
+      rgba(59, 139, 234, 0.14),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 4% 92%,
+      rgba(245, 158, 11, 0.1),
+      transparent 34%
     );
-  background-size: 6px 6px;
+  background-size: 8px 8px, 100% 100%, 100% 100%;
 }
 
-/* Decorative navy panel with a faint grid */
+/* Deep cobalt band with a woven grid and warm glow */
 .bg-navy-grid {
-  background-color: var(--navy-950);
-  background-image: linear-gradient(
-      rgba(255, 255, 255, 0.035) 1px,
-      transparent 1px
+  background-color: var(--navy-900);
+  background-image: radial-gradient(
+      circle at 82% 12%,
+      rgba(245, 158, 11, 0.3),
+      transparent 42%
     ),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+}
+
+/* Arch-topped frame used for editorial photography */
+.arch-frame {
+  border-radius: 999px 999px 1.5rem 1.5rem;
+}
+
+.arch-frame-sm {
+  border-radius: 999px 999px 1rem 1rem;
+}
+
+/* Balance display heading lines; falls back to normal wrap where unsupported. */
+.heading-balance {
+  text-wrap: balance;
+}
+
+/* Oversized outlined wordmark for light accent bands */
+.text-outline-warm {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(18, 58, 120, 0.3);
 }
 
 .prose-oryx p {

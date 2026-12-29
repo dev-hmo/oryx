@@ -9,7 +9,8 @@ import {
   type CourseCategory,
 } from "@/content/courses";
 import { CourseCard } from "@/components/site/course-card";
-import { CtaBand, PageHero, Section } from "@/components/site/ui";
+import { FeesTable } from "@/components/site/fees-table";
+import { CtaBand, PageHero, Section, SectionHeading } from "@/components/site/ui";
 
 export function CoursesView() {
   const { t } = useI18n();
@@ -35,21 +36,29 @@ export function CoursesView() {
         eyebrow={t("courses.hero.eyebrow")}
         title={t("courses.hero.title")}
         subtitle={t("courses.hero.subtitle")}
+        breadcrumbs={[
+          { name: t("nav.home"), href: "/" },
+          { name: t("nav.courses") },
+        ]}
       />
 
       <Section>
-        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap gap-2" role="group" aria-label={t("common.category")}>
+        <div className="flex flex-col gap-5 rounded-[1.75rem] border border-navy-900/10 bg-card p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+          <div
+            className="flex flex-wrap gap-2"
+            role="group"
+            aria-label={t("common.category")}
+          >
             {courseCategories.map((item) => (
               <button
                 key={item.value}
                 type="button"
                 onClick={() => setCategory(item.value)}
                 aria-pressed={category === item.value}
-                className={`rounded-sm border px-3.5 py-2 text-xs font-bold uppercase tracking-[0.08em] transition-colors ${
+                className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.08em] transition-colors ${
                   category === item.value
-                    ? "border-navy-900 bg-navy-900 text-white"
-                    : "border-navy-900/15 bg-white text-charcoal/65 hover:border-navy-900/35"
+                    ? "bg-navy-950 text-ivory shadow-sm"
+                    : "bg-ivory/70 text-charcoal/65 hover:bg-gold-100 hover:text-navy-950"
                 }`}
               >
                 {t(item.key)}
@@ -57,10 +66,10 @@ export function CoursesView() {
             ))}
           </div>
 
-          <label className="relative block w-full lg:w-72">
+          <label className="relative block w-full lg:w-80">
             <span className="sr-only">{t("courses.hero.title")}</span>
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-charcoal/40"
+              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-600"
               aria-hidden="true"
             />
             <input
@@ -68,26 +77,38 @@ export function CoursesView() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t("courses.hero.eyebrow")}
-              className="input-lux !pl-9"
+              className="input-lux !rounded-full !pl-11"
             />
           </label>
         </div>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((course) => (
             <CourseCard key={course.slug} course={course} />
           ))}
         </div>
 
         {filtered.length === 0 ? (
-          <div className="mt-8 rounded-sm border border-dashed border-navy-900/20 p-10 text-center text-sm text-charcoal/60">
+          <div className="mt-8 rounded-[1.75rem] border border-dashed border-navy-900/20 p-10 text-center text-sm text-charcoal/60">
             {t("courses.empty")}
           </div>
         ) : null}
 
-        <p className="mt-8 text-xs leading-relaxed text-charcoal/50">
+        <p className="mt-8 text-xs leading-relaxed text-charcoal/60">
           {t("courses.feeNote")}
         </p>
+      </Section>
+
+      <Section className="border-y border-navy-900/10 bg-ivory-dark/60">
+        <SectionHeading
+          eyebrow={t("fees.eyebrow")}
+          title={t("fees.title")}
+          subtitle={t("fees.subtitle")}
+        />
+        <div className="mt-10">
+          <FeesTable />
+        </div>
+        <p className="mt-4 text-xs leading-relaxed text-charcoal/60">{t("fees.note")}</p>
       </Section>
 
       <CtaBand

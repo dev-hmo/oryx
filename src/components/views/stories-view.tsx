@@ -13,37 +13,47 @@ export function StoriesView() {
         eyebrow={t("stories.hero.eyebrow")}
         title={t("stories.hero.title")}
         subtitle={t("stories.hero.subtitle")}
+        breadcrumbs={[
+          { name: t("nav.home"), href: "/" },
+          { name: t("stories.hero.eyebrow") },
+        ]}
       />
 
       <Section>
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <div className="flex items-center gap-2 text-gold-700">
-              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-              <span className="text-xs font-bold uppercase tracking-[0.14em]">
-                {t("stories.policy.title")}
-              </span>
-            </div>
-            <p className="mt-4 leading-relaxed text-charcoal/75">{t("stories.policy.body")}</p>
+        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="rounded-[2rem] bg-navy-950 p-8 text-ivory sm:p-10">
+            <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-gold-300">
+              <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+            </span>
+            <h2 className="mt-5 font-display text-2xl font-semibold text-ivory">
+              {t("stories.policy.title")}
+            </h2>
+            <p className="mt-4 leading-relaxed text-ivory/70">
+              {t("stories.policy.body")}
+            </p>
           </div>
 
-          <div className="rounded-sm border border-navy-900/10 bg-ivory-dark/60 p-8 text-center sm:p-12">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white">
+          <div className="relative overflow-hidden rounded-[2rem] border border-gold-300/60 bg-gold-50 p-8 text-center sm:p-12">
+            <Quote
+              className="absolute -right-4 -top-4 h-28 w-28 text-gold-200/70"
+              aria-hidden="true"
+            />
+            <span className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-card shadow-sm">
               <Quote className="h-6 w-6 text-gold-600" aria-hidden="true" />
             </span>
-            <h2 className="mt-5 font-display text-2xl text-navy-900">
+            <h2 className="relative mt-5 font-display text-2xl font-semibold text-navy-950 sm:text-3xl">
               {t("stories.empty.title")}
             </h2>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-charcoal/70">
+            <p className="relative mx-auto mt-3 max-w-md text-sm leading-relaxed text-charcoal/70">
               {t("stories.empty.body")}
             </p>
-            <p className="mt-6 inline-flex rounded-sm bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-charcoal/45">
+            <p className="relative mt-6 inline-flex rounded-full bg-card px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-charcoal/45">
               {t("news.status.draft")}
             </p>
           </div>
         </div>
 
-        <div className="mt-10">
+        <div className="mt-8">
           <Notice title={t("common.verifiedNote")}>{t("home.stories.note")}</Notice>
         </div>
       </Section>

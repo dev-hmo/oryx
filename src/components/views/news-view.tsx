@@ -19,29 +19,39 @@ export function NewsView() {
         eyebrow={t("news.hero.eyebrow")}
         title={t("news.hero.title")}
         subtitle={t("news.hero.subtitle")}
+        breadcrumbs={[
+          { name: t("nav.home"), href: "/" },
+          { name: t("news.hero.eyebrow") },
+        ]}
       />
 
       <Section>
-        <Notice title={t("common.placeholder")}>{t("news.notice")}</Notice>
+        <Notice title={t("common.verifiedNote")}>{t("news.notice")}</Notice>
 
-        <div className="mt-8 divide-y divide-navy-900/10 border-y border-navy-900/10">
-          {items.map(([date, title, excerpt]) => (
-            <article key={title} className="grid gap-4 py-7 sm:grid-cols-[12rem_1fr]">
-              <div>
-                <p className="flex items-center gap-2 text-xs font-semibold text-charcoal/50">
-                  <CalendarDays className="h-4 w-4 text-gold-600" aria-hidden="true" />
+        <div className="mt-8 space-y-5">
+          {items.map(([date, title, excerpt], index) => (
+            <article
+              key={title}
+              className="grid gap-4 rounded-[1.75rem] border border-navy-900/10 bg-card p-6 shadow-warm sm:grid-cols-[auto_1fr] sm:gap-8 sm:p-8"
+            >
+              <div className="flex items-start gap-4 sm:flex-col sm:gap-3">
+                <span className="font-display text-5xl font-semibold leading-none text-gold-300">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-50 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.1em] text-gold-700">
+                  <CalendarDays className="h-3 w-3" aria-hidden="true" />
                   {date}
-                </p>
-                <p className="mt-2 inline-flex rounded-sm bg-gold-50 px-2 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-gold-700">
-                  {t("news.status.draft")}
-                </p>
+                </span>
               </div>
               <div>
-                <h2 className="font-display text-2xl leading-snug text-navy-900">
+                <h2 className="font-display text-2xl font-semibold leading-snug text-navy-950">
                   {title}
                 </h2>
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-charcoal/70">
                   {excerpt}
+                </p>
+                <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.12em] text-charcoal/45">
+                  {t("news.status.draft")}
                 </p>
               </div>
             </article>

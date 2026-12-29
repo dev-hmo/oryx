@@ -8,7 +8,7 @@ const ContentSecurityPolicy = `
   script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""};
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
   font-src 'self' https://fonts.gstatic.com;
-  img-src 'self' data: blob: https://images.unsplash.com;
+  img-src 'self' data: blob:;
   connect-src 'self'${isDev ? " ws: wss:" : ""};
   frame-src 'self' https://www.google.com https://maps.google.com;
   object-src 'none';
@@ -59,6 +59,12 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  experimental: {
+    // Required for a custom global 404 when the app uses multiple root
+    // layouts (public site + admin).
+    globalNotFound: true,
+  },
+
   // ── Security headers on every response ────────────────────────────
   async headers() {
     return [
