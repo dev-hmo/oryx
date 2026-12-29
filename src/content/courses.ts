@@ -55,16 +55,16 @@ export const courses: Course[] = [
       en: "This program focuses on the daily work of a professional service attendant. Students learn how a restaurant is prepared, how guests are received, how orders are taken and served, and how a service team works together during busy periods. Grooming, hygiene and professional communication are built into every session.",
       my: "ဤသင်တန်းသည် ပရော်ဖက်ရှင်နယ် ဝန်ဆောင်မှုဝန်ထမ်းတစ်ဦး၏ နေ့စဉ်လုပ်ငန်းများကို အဓိကထားပါသည်။ စားသောက်ဆိုင် ပြင်ဆင်ပုံ၊ ဧည့်သည်များကို ကြိုဆိုပုံ၊ အော်ဒါယူပြီး ဝန်ဆောင်မှုပေးပုံနှင့် အလုပ်များသည့်အချိန်တွင် အဖွဲ့လိုက် လုပ်ဆောင်ပုံတို့ကို သင်ယူပါသည်။ ကိုယ်ပိုင်အသွင်အပြင်၊ တစ်ကိုယ်ရေသန့်ရှင်းမှုနှင့် ပရော်ဖက်ရှင်နယ် ဆက်သွယ်မှုကို သင်ခန်းစာတိုင်းတွင် ထည့်သွင်း သင်ကြားပါသည်။",
     },
-    duration: { en: "6 weeks", my: "၆ ပတ်" },
+    duration: { en: "4 weeks", my: "၄ ပတ်" },
     schedule: {
       en: "Wednesday, Thursday, Friday",
       my: "ဗုဒ္ဓဟူး၊ ကြာသပတေး၊ သောကြာ",
     },
     time: {
-      en: "9:00 AM – 12:00 PM",
-      my: "နံနက် ၉:၀၀ – နေ့လယ် ၁၂:၀၀",
+      en: "1:00 PM – 4:00 PM",
+      my: "နေ့လည် ၁:၀၀ – နေ့လယ် ၄:၀၀",
     },
-    startDate: { en: "Announced on News & Events", my: "သတင်းနှင့် ဖြစ်ရပ်များတွင် ကြေညာမည်" },
+    startDate: { en: "Last week of Jan 2027", my: "၂၀၂၇ ဇန်နဝါရီလကုန်အပတ်" },
     batch: { en: "Next batch", my: "လာမည့်အသုတ်" },
     fee: { en: "300,000 MMK", my: "၃၀၀,၀၀၀ ကျပ်" },
     feeAmount: 300000,
@@ -1029,12 +1029,12 @@ export const courseCategories: {
   value: CourseCategory | "all";
   key: TranslationKey;
 }[] = [
-  { value: "all", key: "courses.filter.all" },
-  { value: "hospitality", key: "courses.filter.hospitality" },
-  { value: "culinary", key: "courses.filter.culinary" },
-  { value: "maritime", key: "courses.filter.maritime" },
-  { value: "operations", key: "courses.filter.operations" },
-];
+    { value: "all", key: "courses.filter.all" },
+    { value: "hospitality", key: "courses.filter.hospitality" },
+    { value: "culinary", key: "courses.filter.culinary" },
+    { value: "maritime", key: "courses.filter.maritime" },
+    { value: "operations", key: "courses.filter.operations" },
+  ];
 
 export function getCourse(slug: string) {
   return courses.find((course) => course.slug === slug);

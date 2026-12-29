@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, X, Phone, MapPin, ChevronRight, Clock } from "lucide-react";
@@ -23,7 +24,7 @@ function LocaleSwitch() {
       {(Object.keys(LOCALE_LABELS) as Locale[]).map((value) => {
         const active = locale === value;
         return (
-          <LocaleLink
+          <Link
             key={value}
             href={switchLocalePath(value, pathname)}
             hrefLang={value}
@@ -36,7 +37,7 @@ function LocaleSwitch() {
             }`}
           >
             {LOCALE_LABELS[value]}
-          </LocaleLink>
+          </Link>
         );
       })}
     </div>

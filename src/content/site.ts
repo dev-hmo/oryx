@@ -84,10 +84,10 @@ export const campuses: Campus[] = [
     addressConfirmed: true,
   },
   {
-    id: "second-campus",
+    id: "38th-campus",
     name: {
-      en: "Second Campus",
-      my: "ဒုတိယ ကျောင်းဝင်း",
+      en: "38th Street Campus",
+      my: "၃၈ လမ်း ကျောင်းဝင်း",
     },
     address: {
       en: "Address to be announced",

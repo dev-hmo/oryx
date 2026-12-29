@@ -33,7 +33,7 @@ export const sitePhotos: Record<SitePhotoKey, PhotoSlot> = {
     src: null,
     alt: {
       en: "ORYX students practising hospitality service in a training room",
-      my: "သင်တန်းခန်းတွင် ဟိုတယ်ဝန်ဆောင်မှုကို လက်တွေ့လေ့ကျင့်နေသော ORYX ကျောင်းသားများ",
+      my: "သင်တန်းလေ့ကျင်းရေးတွင် ဟိုတယ်ဝန်ဆောင်မှုကို လက်တွေ့လေ့ကျင့်နေသော ORYX ကျောင်းသားများ",
     },
   },
   homeIntro: {

@@ -16,23 +16,23 @@ export const instructors: Instructor[] = [
     slug: "sir-kaizar",
     name: "Sir Kaizar",
     role: {
-      en: "Advisor & Expert Trainer",
-      my: "အကြံပေးနှင့် ကျွမ်းကျင်ဆရာ",
+      en: "Supervision & Management Trainer",
+      my: "Supervision & Management Trainer",
     },
     credentials: [
       "ASEAN In-Company Trainer (Luxdev)",
       "Master Trainer (Swisscontact)",
       "Chief Assessor (NSSA)",
     ],
-    photo: "/instructors/sir-kaizar.png",
+    photo: "/instructors/sirkaizar.png",
     profileStatus: "confirmed",
   },
   {
     slug: "sir-kyaw-zaw-yu",
     name: "Sir Kyaw Zaw Yu",
     role: {
-      en: "Faculty",
-      my: "ဆရာ",
+      en: "Head Of English Trainer",
+      my: "Head of English Trainer",
     },
     credentials: [
       "Diploma in Business English (ION, LJK)",
@@ -45,18 +45,79 @@ export const instructors: Instructor[] = [
   {
     slug: "tr-su-yin-aye",
     name: "Tr. Su Yin Aye",
-    role: null,
-    credentials: [],
-    photo: "/instructors/su-yin-aye.png",
-    profileStatus: "pending",
+    role: {
+      en: "Housekeeping Trainer",
+      my: "Housekeeping Trainer",
+    },
+    credentials: [
+      "CVT Training School In Company Trainer Course",
+      "Swiss contact Hospitality Instructors Course",
+      "Assessors of HCTA",
+      "OSC Hospital Housekeeping Trainer",
+      "Victoria Hospital Housekeeping Trainer",
+      "Taunggyi Pun Hlaing Hospital Trainer",
+      "Taunggyi Myat Taw Win Hospital Trainer",
+      "Areca Hotel – Housekeeping Trainer",
+      "Global Choice Hospitality Cruise ship Training school – Housekeeping Trainer",
+      "Yamethin Kaung Myat Thu Kha Hospital Trainer",
+      "Mandalay Royal Rose Hospital Trainer",
+      "Albergo Hospitality & Vocational Training Center – Housekeeping Trainer"
+    ],
+    photo: "/instructors/suyinaye.png",
+    profileStatus: "confirmed",
   },
   {
-    slug: "myo-htoo",
-    name: "Myo Htoo",
-    role: null,
+    slug: "aung-myo-htoo",
+    name: "Sir Aung Myo Htoo",
+    role: {
+      en: "Housekeeping Trainer",
+      my: "Housekeeping Trainer"
+    },
+    credentials: [
+      "Certified Hospitality Training - NSSA Assessor",
+      "In Company Trainer CVT",
+      "HCTA Assessor",
+      "Luxembourg ICT",
+      "UMFCCI Human resources Diploma",
+      "AHLEI Hotel management",
+      "MACQUARIE Human resources",
+      "ASEAN National Trainer – NT- 0827 –HK-30 License"
+    ],
+    photo: "/instructors/aungmyohtoo.png",
+    profileStatus: "confirmed",
+  },
+  {
+    slug: "thaw-zin-maung-maung",
+    name: "Sir Thaw Zin Maung Maung",
+    role: {
+      en: "Center Advisor & Galley Utility Trainer",
+      my: "Center Advisor & Galley Utility Trainer"
+    },
+    credentials: [
+      "Global Choice Hospitality and Cruise Ship Job Training - Instructor(Housekeeping)",
+      "Rose Garden Hotel(International) - Executive Housekeeper",
+      "Royal Nay Pyi Taw Hotel(Local) - Operation Manager",
+      "Sedona Hotel Yangon(International) - Executive Housekeeper",
+      "Budock Vean Hotel(International) - Management Trainee",
+      "Inya Lake Hotel(International) - Executive Housekeeper",
+      "Hotel Mandalay(Local) - Room Division Manager",
+      "Inle Lake View Resort(Local) - Housekeeping Manager",
+      "The Conqueror Resort(Local) - Hotel Manager",
+      "Mina A Salam(International) - Room Attendant"
+    ],
+    photo: "/instructors/sirthawzin.png",
+    profileStatus: "confirmed",
+  },
+  {
+    slug: "aung-kyaw-thu",
+    name: "Sir Aung Kyaw Thu",
+    role: {
+      en: "Food & Beverage Service Trainer",
+      my: "Food & Beverage Service Trainer"
+    },
     credentials: [],
-    photo: "/instructors/myo-htoo.png",
-    profileStatus: "pending",
+    photo: "/instructors/sirthawzin.png",
+    profileStatus: "confirmed",
   },
 ];
 
