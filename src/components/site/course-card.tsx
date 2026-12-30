@@ -22,7 +22,7 @@ export function CourseCard({
   course: Course;
   featured?: boolean;
 }) {
-  const { t, pick } = useI18n();
+  const { t, pick, locale } = useI18n();
   const photo = coursePhotos[course.slug];
 
   return (
@@ -62,6 +62,11 @@ export function CourseCard({
           featured ? "md:justify-center" : ""
         }`}
       >
+        {course.upcoming && (
+          <span className="mb-3 self-start rounded-full bg-navy-50 px-3 py-1 text-xs font-semibold text-navy-800">
+            {locale === "my" ? "မကြာမီဖွင့်မည်" : "Upcoming"}
+          </span>
+        )}
         <h3
           className={`font-display font-semibold leading-snug text-navy-950 ${
             featured ? "text-2xl lg:text-[1.9rem]" : "text-xl"

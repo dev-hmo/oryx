@@ -38,7 +38,7 @@ const categoryKey: Record<Course["category"], TranslationKey> = {
 const faqKeys = ["duration", "fee", "schedule", "start", "requirements"] as const;
 
 export function CourseDetailView({ course }: { course: Course }) {
-  const { t, pick } = useI18n();
+  const { t, pick, locale } = useI18n();
   const related = courses.filter((item) => item.slug !== course.slug).slice(0, 3);
   const photo = coursePhotos[course.slug];
 
@@ -93,6 +93,11 @@ export function CourseDetailView({ course }: { course: Course }) {
         />
         <div className="container-site relative grid gap-12 py-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-16">
           <div>
+            {course.upcoming && (
+              <p className="mb-3 text-sm font-semibold text-navy-700">
+                {locale === "my" ? "မကြာမီဖွင့်မည်" : "Upcoming"}
+              </p>
+            )}
             <span className="inline-flex rounded-full bg-gold-100 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.12em] text-gold-800">
               {t(categoryKey[course.category])}
             </span>
@@ -171,6 +176,7 @@ export function CourseDetailView({ course }: { course: Course }) {
             </h2>
             <GoldRule className="mt-4" />
             <ul className="mt-5 space-y-3.5">
+              {course.objectives.length === 0 && <li className="text-sm text-charcoal/70">{t("common.notConfirmed")}</li>}
               {course.objectives.map((item, index) => (
                 <CheckItem key={index}>{pick(item)}</CheckItem>
               ))}
@@ -182,6 +188,7 @@ export function CourseDetailView({ course }: { course: Course }) {
                   {t("course.detail.requirements")}
                 </h3>
                 <ul className="mt-3 space-y-2 text-sm leading-relaxed text-charcoal/70">
+                  {course.requirements.length === 0 && <li>{t("common.notConfirmed")}</li>}
                   {course.requirements.map((item, index) => (
                     <li key={index} className="flex gap-2">
                       <span
@@ -198,6 +205,7 @@ export function CourseDetailView({ course }: { course: Course }) {
                   {t("course.detail.trainingMethod")}
                 </h3>
                 <ul className="mt-3 space-y-2 text-sm leading-relaxed text-charcoal/70">
+                  {course.trainingMethod.length === 0 && <li>{t("common.notConfirmed")}</li>}
                   {course.trainingMethod.map((item, index) => (
                     <li key={index} className="flex gap-2">
                       <span
@@ -218,6 +226,7 @@ export function CourseDetailView({ course }: { course: Course }) {
             </h2>
             <GoldRule className="mt-4" />
             <div className="mt-6 space-y-3">
+              {course.curriculum.length === 0 && <p className="text-sm text-charcoal/70">{t("common.notConfirmed")}</p>}
               {course.curriculum.map((module, index) => (
                 <details
                   key={index}

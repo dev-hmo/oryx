@@ -89,5 +89,25 @@ export const coursePhotos: Record<string, PhotoSlot> = {
       my: "ORYX တွင် ချက်ပြုတ်မှုနှင့် အစားအသောက်ထုတ်လုပ်မှု သင်တန်း",
     },
   },
-
+  "housekeeping-operation": {
+    src: "/images/courses/housekeepingoperation.png",
+    alt: {
+      en: "Houskeeping Operation training at ORYX",
+      my: "ORYX တွင် အိပ်ခန်းဆောင်ထိန်းသိမ်းရေး သင်တန်း",
+    },
+  },
+  "food-and-beverage-service": {
+    src: "/images/courses/food-and-beverage-service.png",
+    alt: {
+      en: "Food and Beverage service training at ORYX",
+      my: "ORYX တွင် အစားအသောက်နှင့် ဝန်ဆောင်မှု လက်တွေ့သင်တန်း",
+    }
+  },
+  "galley-utility-operation": {
+    src: "/images/courses/galley-utility-operation.png",
+    alt: {
+      en: "Galley Utility Operation training at ORYX",
+      my: "ORYX တွင် galley နှင့်ပတ်သတ်သော လက်တွေ့သင်တန်း"
+    }
+  }
 };

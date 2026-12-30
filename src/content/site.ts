@@ -90,8 +90,8 @@ export const campuses: Campus[] = [
       my: "၃၈ လမ်း ကျောင်းဝင်း",
     },
     address: {
-      en: "Address to be announced",
-      my: "လိပ်စာ မကြာမီ ကြေညာမည်",
+      en: "No (216), First floor, 38th Street, Between Bo Gyoke Road & Anawyahtar Road, Kyauktada Tsp,Yangon",
+      my: "အမှတ် (၂၁၆)၊ ပထမထပ်၊ ၃၈လမ်း၊ ဗိုလ်ချုပ်လမ်းနှင့် အနော်ရထာလမ်းကြား၊ ကျောက်တံတားမြို့နယ်၊ ရန်ကုန်မြို့",
     },
     mapQuery: null,
     mapUrl: null,

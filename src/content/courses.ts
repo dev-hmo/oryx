@@ -32,10 +32,11 @@ export type Course = {
   curriculum: CurriculumModule[];
   requirements: LocalizedText[];
   trainingMethod: LocalizedText[];
+  upcoming?: boolean;
   featured?: boolean;
 };
 
-const upcomingCourse = (
+const courseWithPendingDetails = (
   slug: string,
   title: LocalizedText,
   category: CourseCategory,
@@ -43,23 +44,23 @@ const upcomingCourse = (
   slug,
   title,
   subtitle: {
-    en: "Upcoming ORYX training class",
-    my: "ORYX အသစ်ဖွင့်မည့် သင်တန်း",
+    en: "ORYX training class",
+    my: "ORYX သင်တန်း",
   },
   category,
   summary: {
-    en: "This upcoming class will be announced with confirmed details by ORYX.",
-    my: "ဤသင်တန်း၏ အတည်ပြုထားသော အသေးစိတ်အချက်အလက်များကို ORYX မှ မကြာမီ ကြေညာပါမည်။",
+    en: "Contact ORYX for confirmed details about this course.",
+    my: "ဤသင်တန်း၏ အသေးစိတ်အချက်အလက်များကို ORYX သို့ ဆက်သွယ်မေးမြန်းနိုင်ပါသည်။",
   },
   description: {
-    en: "Course duration, schedule, fee and intake information will be confirmed before registration opens.",
-    my: "စာရင်းသွင်းခြင်း မဖွင့်မီ သင်တန်းကာလ၊ အချိန်ဇယား၊ သင်တန်းကြေးနှင့် သင်တန်းအပ်လက်ခံမည့်အချက်အလက်များကို အတည်ပြုပေးပါမည်။",
+    en: "Contact ORYX for course duration, schedule, fee and intake information.",
+    my: "သင်တန်းကာလ၊ အချိန်ဇယား၊ သင်တန်းကြေးနှင့် သင်တန်းအပ်လက်ခံမှုတို့ကို ORYX သို့ ဆက်သွယ်မေးမြန်းပါ။",
   },
   duration: { en: "To be confirmed", my: "အတည်ပြုရန်ကျန်ရှိ" },
   schedule: { en: "To be confirmed", my: "အတည်ပြုရန်ကျန်ရှိ" },
   time: { en: "To be confirmed", my: "အတည်ပြုရန်ကျန်ရှိ" },
   startDate: { en: "To be confirmed", my: "အတည်ပြုရန်ကျန်ရှိ" },
-  batch: { en: "Upcoming class", my: "အသစ်ဖွင့်မည့်သင်တန်း" },
+  batch: { en: "To be confirmed", my: "အတည်ပြုရန်ကျန်ရှိ" },
   fee: { en: "To be confirmed", my: "အတည်ပြုရန်ကျန်ရှိ" },
   feeAmount: 0,
   objectives: [],
@@ -68,13 +69,23 @@ const upcomingCourse = (
   trainingMethod: [],
 });
 
-const upcomingCourses: Course[] = [
-  upcomingCourse("front-office-operation", { en: "Front Office Operation", my: "ဧည့်ကြိုဌာန လုပ်ငန်း" }, "hospitality"),
-  upcomingCourse("hospitality-english-language", { en: "Hospitality English Language Class", my: "ဟိုတယ်ဝန်ဆောင်မှု အင်္ဂလိပ်ဘာသာ သင်တန်း" }, "hospitality"),
-  upcomingCourse("hospitality-thailand-language", { en: "Hospitality Thailand Language Class", my: "ဟိုတယ်ဝန်ဆောင်မှု ထိုင်းဘာသာ သင်တန်း" }, "hospitality"),
-  upcomingCourse("hospitality-german-language", { en: "Hospitality German Language Class", my: "ဟိုတယ်ဝန်ဆောင်မှု ဂျာမန်ဘာသာ သင်တန်း" }, "hospitality"),
-  upcomingCourse("supervision-training", { en: "Supervision Training Class", my: "ကြီးကြပ်ရေး သင်တန်း" }, "operations"),
-  upcomingCourse("management-training", { en: "Management Training Class", my: "စီမံခန့်ခွဲမှု သင်တန်း" }, "operations"),
+const additionalCourses: Course[] = [
+  {
+    ...courseWithPendingDetails("front-office-operation", { en: "Front Office Operation", my: "ဧည့်ကြိုဌာန လုပ်ငန်း" }, "hospitality"),
+    summary: { en: "Front office operations training for hospitality service.", my: "ဟိုတယ်ဝန်ဆောင်မှု ဧည့်ကြိုဌာန လုပ်ငန်းသင်တန်း။" },
+    fee: { en: "300,000 MMK (on-campus / online group); 500,000 MMK (online one-to-one)", my: "၃၀၀,၀၀၀ ကျပ် (ကျောင်းတက် / online အုပ်စု); ၅၀၀,၀၀၀ ကျပ် (online တစ်ဦးချင်း)" },
+    feeAmount: 300000,
+  },
+  courseWithPendingDetails("hospitality-english-language", { en: "Hospitality English Language Class", my: "ဟိုတယ်ဝန်ဆောင်မှု အင်္ဂလိပ်ဘာသာ သင်တန်း" }, "hospitality"),
+  { ...courseWithPendingDetails("hospitality-thailand-language", { en: "Hospitality Thailand Language Class", my: "ဟိုတယ်ဝန်ဆောင်မှု ထိုင်းဘာသာ သင်တန်း" }, "hospitality"), upcoming: true },
+  courseWithPendingDetails("hospitality-german-language", { en: "Hospitality German Language Class", my: "ဟိုတယ်ဝန်ဆောင်မှု ဂျာမန်ဘာသာ သင်တန်း" }, "hospitality"),
+  {
+    ...courseWithPendingDetails("supervision-training", { en: "Supervision Training Class", my: "ကြီးကြပ်ရေး သင်တန်း" }, "operations"),
+    summary: { en: "Supervision training for hospitality operations.", my: "ဟိုတယ်ဝန်ဆောင်မှု လုပ်ငန်းများအတွက် ကြီးကြပ်ရေးသင်တန်း။" },
+    fee: { en: "500,000 MMK", my: "၅၀၀,၀၀၀ ကျပ်" },
+    feeAmount: 500000,
+  },
+  courseWithPendingDetails("management-training", { en: "Management Training Class", my: "စီမံခန့်ခွဲမှု သင်တန်း" }, "operations"),
 ];
 
 export const courses: Course[] = [
@@ -574,6 +585,7 @@ export const courses: Course[] = [
   },
   {
     slug: "cruise-ship-career",
+    upcoming: true,
     title: {
       en: "Cruise Ship Career",
       my: "ခရုဇ်သင်္ဘော အသက်မွေးဝမ်းကျောင်း",
@@ -1065,7 +1077,7 @@ export const courses: Course[] = [
       },
     ],
   },
-  ...upcomingCourses,
+  ...additionalCourses,
 ];
 
 export const courseCategories: {
