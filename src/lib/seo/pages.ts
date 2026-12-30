@@ -16,13 +16,13 @@ export const pageSeo = {
     en: {
       title: "ORYX Hospitality & Cruise Ship Training Center | Yangon, Myanmar",
       description:
-        "Professional hospitality and cruise ship training in Yangon, Myanmar. Career-focused courses in food & beverage service, culinary arts, housekeeping, hotel operations and cruise ship careers.",
+        "Hospitality training in Yangon, Myanmar: food and beverage service, kitchen, housekeeping and hotel operations. Cruise ship career training is upcoming.",
       absoluteTitle: true,
     },
     my: {
       title: "ORYX ဟိုတယ်နှင့် ခရုဇ်သင်္ဘော သင်တန်းကျောင်း | ရန်ကုန်၊ မြန်မာ",
       description:
-        "ရန်ကုန်မြို့ရှိ ORYX ဟိုတယ်နှင့် ခရုဇ်သင်္ဘော သင်တန်းကျောင်းတွင် အစားအသောက်နှင့် အဖျော်ယမကာဝန်ဆောင်မှု၊ ချက်ပြုတ်မှု၊ အခန်းထိန်းသိမ်းမှု၊ ဟိုတယ်လုပ်ငန်းနှင့် ခရုဇ်သင်္ဘော အသက်မွေးဝမ်းကျောင်းသင်တန်းများကို လက်တွေ့သင်ကြားပေးပါသည်။",
+        "ရန်ကုန်မြို့ရှိ ORYX တွင် အစားအသောက်ဝန်ဆောင်မှု၊ ချက်ပြုတ်မှု၊ အခန်းထိန်းသိမ်းမှုနှင့် ဟိုတယ်လုပ်ငန်း သင်တန်းများ သင်ကြားပေးပြီး ခရုဇ်သင်္ဘော အသက်မွေးဝမ်းကျောင်းသင်တန်း မကြာမီဖွင့်လှစ်မည်။",
       absoluteTitle: true,
     },
   },

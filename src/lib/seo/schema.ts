@@ -9,8 +9,8 @@ const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const ORG_DESCRIPTION: Record<Locale, string> = {
-  en: "ORYX Hospitality & Cruise Ship Training Center provides practical, career-focused hospitality and cruise ship training in Yangon, Myanmar. Courses include housekeeping, food & beverage service, front office, kitchen production and cruise ship preparation.",
-  my: "ORYX ဟိုတယ်နှင့် ခရုဇ်သင်္ဘော သင်တန်းကျောင်းသည် ရန်ကုန်မြို့တွင် ဟိုတယ်လုပ်ငန်းနှင့် ခရုဇ်သင်္ဘောဆိုင်ရာ လက်တွေ့ အသက်မွေးဝမ်းကျောင်း သင်တန်းများကို သင်ကြားပေးပါသည်။ အခန်းထိန်းသိမ်းမှု၊ အစားအသောက်နှင့် ဝန်ဆောင်မှု၊ ဧည့်ကြိုဌာန၊ ချက်ပြုတ်မှုနှင့် ခရုဇ်သင်္ဘော ပြင်ဆင်မှု သင်တန်းများ ပါဝင်ပါသည်။",
+  en: "ORYX Hospitality & Cruise Ship Training Center provides career-focused hospitality training in Yangon, Myanmar. Courses include housekeeping, food and beverage service, front office and kitchen production. Cruise ship career training is upcoming.",
+  my: "ORYX ဟိုတယ်နှင့် ခရုဇ်သင်္ဘော သင်တန်းကျောင်းသည် ရန်ကုန်မြို့တွင် ဟိုတယ်လုပ်ငန်းဆိုင်ရာ အသက်မွေးဝမ်းကျောင်း သင်တန်းများကို သင်ကြားပေးပါသည်။ အခန်းထိန်းသိမ်းမှု၊ အစားအသောက်နှင့် ဝန်ဆောင်မှု၊ ဧည့်ကြိုဌာနနှင့် ချက်ပြုတ်မှု သင်တန်းများ ပါဝင်ပြီး ခရုဇ်သင်္ဘော အသက်မွေးဝမ်းကျောင်းသင်တန်းကို မကြာမီ ဖွင့်လှစ်မည်ဖြစ်ပါသည်။",
 };
 
 function languageCode(locale: Locale) {
@@ -199,17 +199,6 @@ export function courseSchema(course: Course, locale: Locale) {
       name: pick(module.title),
       description: module.topics.map((topic) => pick(topic)).join("; "),
     })),
-    hasCourseInstance: [
-      {
-        "@type": "CourseInstance",
-        courseMode: ["Onsite", "Online"],
-        courseSchedule: {
-          "@type": "Schedule",
-          byDay: pick(course.schedule),
-          repeatFrequency: "Weekly",
-        },
-      },
-    ],
     ...(course.feeAmount > 0
       ? {
           offers: {
