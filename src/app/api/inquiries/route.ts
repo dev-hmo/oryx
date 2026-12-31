@@ -1,7 +1,6 @@
 import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { InquirySchema } from "@/lib/schemas";
-import { getAdminFromRequest } from "@/lib/admin-auth";
 import dbConnect from "@/lib/db";
 import Inquiry from "@/lib/models/Inquiry";
 
@@ -115,18 +114,3 @@ export async function POST(request: Request) {
     }
 }
 
-export async function GET(request: Request) {
-    const admin = await getAdminFromRequest(request);
-    if (!admin) {
-        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    try {
-        await dbConnect();
-        const inquiries = await Inquiry.find({}).sort({ createdAt: -1 }).limit(500).lean();
-        return NextResponse.json(inquiries);
-    } catch (error) {
-        console.error("Failed to load inquiries:", error);
-        return NextResponse.json({ error: "Failed to load inquiries" }, { status: 500 });
-    }
-}

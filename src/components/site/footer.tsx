@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { Phone, MapPin, MessageCircle, ArrowUpRight, Clock } from "lucide-react";
 import { useI18n } from "@/lib/i18n/provider";
 import { site, campuses, telHref, whatsappHref, viberHref } from "@/content/site";
@@ -193,12 +192,6 @@ export function SiteFooter() {
             >
               {t("nav.contact")}
             </LocaleLink>
-            <Link
-              href="/admin/login"
-              className="transition-colors hover:text-white/80"
-            >
-              {t("footer.admin")}
-            </Link>
           </div>
         </div>
       </div>

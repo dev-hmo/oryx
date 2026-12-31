@@ -8,7 +8,6 @@ export const DEFAULT_LOCALE: Locale = "my";
  */
 export function localePath(locale: Locale, path: string): string {
   if (!path || !path.startsWith("/")) return path;
-  if (path.startsWith("/admin")) return path;
   if (
     path === "/en" ||
     path.startsWith("/en/") ||

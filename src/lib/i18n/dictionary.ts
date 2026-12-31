@@ -172,6 +172,10 @@ export const translations = {
     "home.news.subtitle":
       "Check here for confirmed course dates, school activities and admission announcements.",
     "home.news.cta": "Read the latest",
+    "home.partners.eyebrow": "Our Partners",
+    "home.partners.title": "Our Partners",
+    "home.partners.subtitle":
+      "We are grateful to the organisations connected with ORYX and our students.",
     "home.cta.eyebrow": "Start your journey",
     "home.cta.title": "Ready to take the next step?",
     "home.cta.subtitle":
@@ -362,6 +366,20 @@ export const translations = {
     "stories.videoTitle": "ORYX student success stories",
     "stories.videoBody": "Watch real student and graduate success stories from the official ORYX TikTok channel.",
     "stories.videoListTitle": "From our official TikTok",
+    "stories.review.eyebrow": "Student Reviews",
+    "stories.review.title": "Share your ORYX experience",
+    "stories.review.subtitle": "Approved reviews are published after a quick review by our team.",
+    "stories.review.button": "Write a review",
+    "stories.review.formTitle": "Share your experience",
+    "stories.review.formNote": "Your review will be checked before it is published.",
+    "stories.review.namePlaceholder": "Your name",
+    "stories.review.titlePlaceholder": "Course or current role",
+    "stories.review.quotePlaceholder": "Tell us about your experience",
+    "stories.review.submit": "Submit review",
+    "stories.review.success": "Thank you. Your review has been submitted for approval.",
+    "stories.review.error": "We could not submit your review. Please try again.",
+    "stories.review.navigationLabel": "Review navigation",
+    "stories.review.goTo": "Go to review",
     "stories.studentVideo": "Student success story",
     "stories.openTikTok": "Open TikTok video",
     "stories.followTikTok": "Follow ORYX on TikTok",
@@ -525,7 +543,6 @@ export const translations = {
     "footer.rights": "All rights reserved.",
     "footer.disclaimer":
       "ORYX publishes only verified instructor, fee, schedule and student information. Real campus photographs are added as they are supplied.",
-    "footer.admin": "Admin login",
   },
 
   my: {
@@ -701,6 +718,10 @@ export const translations = {
     "home.news.subtitle":
       "အတည်ပြုပြီး သင်တန်းရက်များ၊ ကျောင်းလှုပ်ရှားမှုများနှင့် ဝင်ခွင့်ကြေညာချက်များကို ဤနေရာတွင် ကြည့်ပါ။",
     "home.news.cta": "နောက်ဆုံးသတင်းများ ဖတ်ရန်",
+    "home.partners.eyebrow": "ကျွန်ုပ်တို့၏ မိတ်ဖက်များ",
+    "home.partners.title": "ကျွန်ုပ်တို့၏ မိတ်ဖက်များ",
+    "home.partners.subtitle":
+      "ORYX နှင့် ကျွန်ုပ်တို့၏ ကျောင်းသားများနှင့် ချိတ်ဆက်ပူးပေါင်းနေသော အဖွဲ့အစည်းများကို ကျေးဇူးတင်ရှိပါသည်။",
     "home.cta.eyebrow": "သင့်ခရီးစဉ် စတင်ပါ",
     "home.cta.title": "နောက်တစ်ဆင့် တက်ရန် အသင့်ဖြစ်ပြီလား?",
     "home.cta.subtitle":
@@ -891,6 +912,20 @@ export const translations = {
     "stories.videoTitle": "ORYX ကျောင်းသားများ၏ အောင်မြင်မှုအတွေ့အကြုံများ",
     "stories.videoBody": "ORYX ၏ official TikTok channel မှ ကျောင်းသားနှင့် သင်တန်းဆင်းသူများ၏ အောင်မြင်မှုအတွေ့အကြုံများကို ကြည့်ရှုနိုင်ပါသည်။",
     "stories.videoListTitle": "Official TikTok မှ အတွေ့အကြုံများ",
+    "stories.review.eyebrow": "ကျောင်းသားသုံးသပ်ချက်များ",
+    "stories.review.title": "ORYX အတွေ့အကြုံကို မျှဝေပါ",
+    "stories.review.subtitle": "သုံးသပ်ချက်များကို အဖွဲ့မှ စစ်ဆေးပြီးမှ website တွင် ဖော်ပြပါမည်။",
+    "stories.review.button": "သုံးသပ်ချက်ရေးရန်",
+    "stories.review.formTitle": "သင့်အတွေ့အကြုံကို မျှဝေပါ",
+    "stories.review.formNote": "တင်ထားသော သုံးသပ်ချက်ကို အတည်ပြုပြီးမှသာ ဖော်ပြပါမည်။",
+    "stories.review.namePlaceholder": "သင့်အမည်",
+    "stories.review.titlePlaceholder": "တက်ရောက်ခဲ့သော သင်တန်း သို့မဟုတ် လက်ရှိရာထူး",
+    "stories.review.quotePlaceholder": "သင့်အတွေ့အကြုံကို ရေးပါ",
+    "stories.review.submit": "သုံးသပ်ချက်တင်ရန်",
+    "stories.review.success": "ကျေးဇူးတင်ပါတယ်။ သင့်သုံးသပ်ချက်ကို အတည်ပြုရန် တင်ပြီးပါပြီ။",
+    "stories.review.error": "သုံးသပ်ချက်တင်၍ မရပါ။ ပြန်လည်ကြိုးစားပါ။",
+    "stories.review.navigationLabel": "သုံးသပ်ချက် ရွေးချယ်ရန်",
+    "stories.review.goTo": "သုံးသပ်ချက်သို့ သွားရန်",
     "stories.studentVideo": "ကျောင်းသား အောင်မြင်မှုအတွေ့အကြုံ",
     "stories.openTikTok": "TikTok video ဖွင့်ရန်",
     "stories.followTikTok": "ORYX TikTok ကို Follow လုပ်ရန်",
@@ -1054,7 +1089,6 @@ export const translations = {
     "footer.rights": "မူပိုင်ခွင့် အားလုံး လက်ဝယ်ရှိသည်။",
     "footer.disclaimer":
       "ORYX သည် အတည်ပြုပြီး ဆရာ၊ ကြေး၊ အချိန်ဇယားနှင့် ကျောင်းသား အချက်အလက်များကိုသာ ထုတ်ပြန်ပါသည်။ တကယ့်ကျောင်းဝင်းဓာတ်ပုံများကို ရရှိသည်နှင့်အမျှ ထည့်သွင်းပါသည်။",
-    "footer.admin": "အက်ဒမင် ဝင်ရန်",
   },
 } as const;
 

@@ -4,6 +4,7 @@ import { Quote, ShieldCheck } from "lucide-react";
 import { useI18n } from "@/lib/i18n/provider";
 import { localSuccessStoryVideos } from "@/content/success-stories";
 import { CtaBand, Notice, PageHero, Section } from "@/components/site/ui";
+import { TestimonialSection } from "@/components/site/testimonial-section";
 
 export function StoriesView() {
   const { t } = useI18n();
@@ -78,6 +79,8 @@ export function StoriesView() {
             ))}
           </div>
         </div>
+
+        <TestimonialSection />
       </Section>
 
       <CtaBand

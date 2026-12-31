@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   ArrowRight,
   Award,
@@ -113,6 +114,16 @@ export function HomeView() {
     [t("news.item1.date"), t("news.item1.title"), t("news.item1.excerpt")],
     [t("news.item2.date"), t("news.item2.title"), t("news.item2.excerpt")],
     [t("news.item3.date"), t("news.item3.title"), t("news.item3.excerpt")],
+  ];
+
+  const partners = [
+    { src: "/images/partners/neo-mars.png", name: "Neo Mars International" },
+    { src: "/images/partners/urban-company.png", name: "Urban Company" },
+    {
+      src: "/images/partners/phyu-sin-may.png",
+      name: "Phyu Sin May General Services Co., Ltd.",
+    },
+    { src: "/images/partners/kaung-lab-san.jpg", name: "Kaung Lab San" },
   ];
 
   const faqs = faqKeys.map((key) => ({
@@ -533,6 +544,33 @@ export function HomeView() {
               </LocaleLink>
             </div>
           </div>
+        </div>
+      </Section>
+
+      {/* ── Partners ──────────────────────────────────────────────────────── */}
+      <Section className="border-y border-navy-900/10 bg-paper">
+        <SectionHeading
+          eyebrow={t("home.partners.eyebrow")}
+          title={t("home.partners.title")}
+          subtitle={t("home.partners.subtitle")}
+          align="center"
+        />
+        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
+          {partners.map((partner) => (
+            <div
+              key={partner.src}
+              className="flex min-h-32 items-center justify-center rounded-2xl border border-navy-900/10 bg-white px-4 py-6 shadow-sm sm:min-h-40 sm:px-6"
+            >
+              <Image
+                src={partner.src}
+                alt={partner.name}
+                width={320}
+                height={160}
+                className="max-h-24 w-full object-contain"
+                loading="lazy"
+              />
+            </div>
+          ))}
         </div>
       </Section>
 
