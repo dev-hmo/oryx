@@ -58,7 +58,9 @@ export async function answerTelegramCallback(callbackQueryId: string, text: stri
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ callback_query_id: callbackQueryId, text, show_alert: false }),
     });
-    if (!response.ok) throw new Error(`Telegram callback response failed: ${response.status}`);
+    if (!response.ok) {
+        console.error(`Telegram callback response failed: ${response.status}`);
+    }
 }
 
 export async function editTelegramMessage(chatId: string | number, messageId: number, text: string) {
@@ -68,5 +70,7 @@ export async function editTelegramMessage(chatId: string | number, messageId: nu
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ chat_id: chatId, message_id: messageId, text, parse_mode: "HTML" }),
     });
-    if (!response.ok) throw new Error(`Telegram message update failed: ${response.status}`);
+    if (!response.ok) {
+        console.error(`Telegram message update failed: ${response.status}`);
+    }
 }
