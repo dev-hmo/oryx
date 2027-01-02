@@ -51,12 +51,15 @@ export async function sendReviewToTelegram(review: ITestimonial) {
     if (!response.ok) throw new Error(`Telegram notification failed: ${response.status}`);
 }
 
-export async function sendTelegramMessage(text: string) {
+export async function sendTelegramMessage(
+    text: string,
+    replyMarkup?: { inline_keyboard: Array<Array<{ text: string; callback_data: string }>> }
+) {
     const { token, chatId } = getTelegramConfig();
     const response = await fetch(`${TELEGRAM_API}/bot${token}/sendMessage`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ chat_id: chatId, text, parse_mode: "HTML" }),
+        body: JSON.stringify({ chat_id: chatId, text, parse_mode: "HTML", reply_markup: replyMarkup }),
     });
 
     if (!response.ok) throw new Error(`Telegram status message failed: ${response.status}`);
