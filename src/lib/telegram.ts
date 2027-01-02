@@ -51,6 +51,17 @@ export async function sendReviewToTelegram(review: ITestimonial) {
     if (!response.ok) throw new Error(`Telegram notification failed: ${response.status}`);
 }
 
+export async function sendTelegramMessage(text: string) {
+    const { token, chatId } = getTelegramConfig();
+    const response = await fetch(`${TELEGRAM_API}/bot${token}/sendMessage`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ chat_id: chatId, text, parse_mode: "HTML" }),
+    });
+
+    if (!response.ok) throw new Error(`Telegram status message failed: ${response.status}`);
+}
+
 export async function answerTelegramCallback(callbackQueryId: string, text: string) {
     const { token } = getTelegramConfig();
     const response = await fetch(`${TELEGRAM_API}/bot${token}/answerCallbackQuery`, {

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import dbConnect from "@/lib/db";
 import Testimonial from "@/lib/models/Testimonial";
-import { answerTelegramCallback, editTelegramMessage } from "@/lib/telegram";
+import { answerTelegramCallback, editTelegramMessage, sendTelegramMessage } from "@/lib/telegram";
 
 export const runtime = "nodejs";
 
@@ -46,6 +46,16 @@ export async function POST(request: Request) {
             callback.message.message_id,
             `<b>${statusText}</b>\n\n<b>Name:</b> ${escapeHtml(review.name)}\n<b>Course / role:</b> ${escapeHtml(review.title)}\n<b>Review:</b> ${escapeHtml(review.quote)}`
         );
+    }
+
+    try {
+        await sendTelegramMessage(
+            action === "approve"
+                ? `✅ <b>Review approved and published</b>\n\n<b>Name:</b> ${escapeHtml(review.name)}\n<b>Review ID:</b> <code>${id}</code>`
+                : `❌ <b>Review rejected</b>\n\n<b>Name:</b> ${escapeHtml(review.name)}\n<b>Review ID:</b> <code>${id}</code>`
+        );
+    } catch (error) {
+        console.error("Telegram status message failed:", error);
     }
 
     return NextResponse.json({ ok: true });
